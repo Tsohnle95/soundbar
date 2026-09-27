@@ -1,0 +1,4 @@
+Target dependency graph (2 targets)
+Target 'AllExcludingTests' in project 'Aggregate'
+➜ Explicit dependency on target 'SoundScroller-product' in project 'SoundScroller'
+Target 'SoundScroller-product' in project 'SoundScroller' (no dependencies)

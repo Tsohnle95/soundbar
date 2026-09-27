@@ -1,0 +1,73 @@
+{
+  "": {
+    "dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/SoundbarCore.d",
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/SoundbarCore.o",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/primary.swiftdeps"
+  },
+  "/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/AudioEngine.swift": {
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/AudioEngine.swift.o",
+    "swiftmodule": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/AudioEngine~partial.swiftmodule",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/AudioEngine.swiftdeps",
+    "diagnostics": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/AudioEngine.dia"
+  },
+  "/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/DetectorEngine.swift": {
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/DetectorEngine.swift.o",
+    "swiftmodule": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/DetectorEngine~partial.swiftmodule",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/DetectorEngine.swiftdeps",
+    "diagnostics": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/DetectorEngine.dia"
+  },
+  "/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/DeviceManager.swift": {
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/DeviceManager.swift.o",
+    "swiftmodule": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/DeviceManager~partial.swiftmodule",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/DeviceManager.swiftdeps",
+    "diagnostics": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/DeviceManager.dia"
+  },
+  "/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/GainMath.swift": {
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/GainMath.swift.o",
+    "swiftmodule": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/GainMath~partial.swiftmodule",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/GainMath.swiftdeps",
+    "diagnostics": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/GainMath.dia"
+  },
+  "/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/MockEngine.swift": {
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/MockEngine.swift.o",
+    "swiftmodule": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/MockEngine~partial.swiftmodule",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/MockEngine.swiftdeps",
+    "diagnostics": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/MockEngine.dia"
+  },
+  "/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/Models.swift": {
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/Models.swift.o",
+    "swiftmodule": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/Models~partial.swiftmodule",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/Models.swiftdeps",
+    "diagnostics": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/Models.dia"
+  },
+  "/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/PersistenceStore.swift": {
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/PersistenceStore.swift.o",
+    "swiftmodule": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/PersistenceStore~partial.swiftmodule",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/PersistenceStore.swiftdeps",
+    "diagnostics": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/PersistenceStore.dia"
+  },
+  "/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/ProcessDetector.swift": {
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/ProcessDetector.swift.o",
+    "swiftmodule": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/ProcessDetector~partial.swiftmodule",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/ProcessDetector.swiftdeps",
+    "diagnostics": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/ProcessDetector.dia"
+  },
+  "/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/ProcessTap.swift": {
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/ProcessTap.swift.o",
+    "swiftmodule": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/ProcessTap~partial.swiftmodule",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/ProcessTap.swiftdeps",
+    "diagnostics": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/ProcessTap.dia"
+  },
+  "/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/RingBuffer.swift": {
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/RingBuffer.swift.o",
+    "swiftmodule": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/RingBuffer~partial.swiftmodule",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/RingBuffer.swiftdeps",
+    "diagnostics": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/RingBuffer.dia"
+  },
+  "/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/TapEngine.swift": {
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/TapEngine.swift.o",
+    "swiftmodule": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/TapEngine~partial.swiftmodule",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/TapEngine.swiftdeps",
+    "diagnostics": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/TapEngine.dia"
+  }
+}

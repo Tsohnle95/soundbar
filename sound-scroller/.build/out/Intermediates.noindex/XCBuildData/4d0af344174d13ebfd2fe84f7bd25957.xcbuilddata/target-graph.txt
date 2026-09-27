@@ -1,0 +1,10 @@
+Target dependency graph (4 targets)
+Target 'AllIncludingTests' in project 'Aggregate'
+➜ Explicit dependency on target 'SoundScrollerTests-product' in project 'SoundScroller'
+➜ Dependency on target 'SoundScrollerTests-product' in project 'SoundScroller' via transitive dependency through 'SoundScrollerTests-test-runner'
+➜ Explicit dependency on target 'SoundScroller-product' in project 'SoundScroller'
+Target 'SoundScrollerTests-product' in project 'SoundScroller'
+➜ Explicit dependency on target 'SoundScroller-product' in project 'SoundScroller'
+➜ Explicit dependency on target 'SoundScroller' in project 'SoundScroller'
+Target 'SoundScroller' in project 'SoundScroller' (no dependencies)
+Target 'SoundScroller-product' in project 'SoundScroller' (no dependencies)

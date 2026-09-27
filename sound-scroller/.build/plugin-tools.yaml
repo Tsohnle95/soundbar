@@ -1,0 +1,146 @@
+client:
+  name: basic
+  file-system: device-agnostic
+tools: {}
+targets:
+  "PackageStructure": ["<PackageStructure>"]
+  "SoundScroller-arm64-apple-macosx-debug.exe": ["<SoundScroller-arm64-apple-macosx-debug.exe>"]
+  "SoundScroller-arm64-apple-macosx-debug.module": ["<SoundScroller-arm64-apple-macosx-debug.module>"]
+  "SoundScrollerPackageTests-arm64-apple-macosx-debug.module": ["<SoundScrollerPackageTests-arm64-apple-macosx-debug.module>"]
+  "SoundScrollerPackageTests-arm64-apple-macosx-debug.test": ["<SoundScrollerPackageTests-arm64-apple-macosx-debug.test>"]
+  "SoundScrollerTests-arm64-apple-macosx-debug.module": ["<SoundScrollerTests-arm64-apple-macosx-debug.module>"]
+  "main": ["<SoundScroller-arm64-apple-macosx-debug.exe>","<SoundScroller-arm64-apple-macosx-debug.module>"]
+  "test": ["<SoundScroller-arm64-apple-macosx-debug.exe>","<SoundScroller-arm64-apple-macosx-debug.module>","<SoundScrollerPackageTests-arm64-apple-macosx-debug.test>","<SoundScrollerTests-arm64-apple-macosx-debug.module>"]
+default: "main"
+nodes:
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/Tests/SoundScrollerTests/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller":
+    is-mutated: true
+commands:
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller-entitlement.plist":
+    tool: write-auxiliary-file
+    inputs: ["<entitlement-plist>","<com.apple.security.get-task-allow>"]
+    outputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller-entitlement.plist"]
+    description: "Write auxiliary file /Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller-entitlement.plist"
+
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/AudioRouter.swift","/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/MediaKeys.swift","/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/ScrollerApp.swift","/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/Volume.swift","/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/VolumeHUD.swift"]
+    outputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/sources"]
+    description: "Write auxiliary file /Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/sources"
+
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/AudioRouter.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/MediaKeys.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/ScrollerApp.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/Volume.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/VolumeHUD.swift.o"]
+    outputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.product/Objects.LinkFileList"
+
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.derived/runner.swift"]
+    outputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.build/sources"]
+    description: "Write auxiliary file /Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.build/sources"
+
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.derived/runner.swift":
+    tool: test-entry-point-tool
+    inputs: []
+    outputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.derived/runner.swift"]
+
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/AudioRouter.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/MediaKeys.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/ScrollerApp.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/Volume.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/VolumeHUD.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.build/runner.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerTests.build/VolumeTests.swift.o"]
+    outputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.product/Objects.LinkFileList"
+
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerTests.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/tdawg/code-repositories/soundbar/sound-scroller/Tests/SoundScrollerTests/VolumeTests.swift"]
+    outputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerTests.build/sources"]
+    description: "Write auxiliary file /Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerTests.build/sources"
+
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt":
+    tool: write-auxiliary-file
+    inputs: ["<swift-get-version>","/Library/Developer/CommandLineTools/usr/bin/swiftc"]
+    outputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"]
+    always-out-of-date: "true"
+    description: "Write auxiliary file /Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+
+  "<SoundScroller-arm64-apple-macosx-debug.exe>":
+    tool: phony
+    inputs: ["<SoundScroller-arm64-apple-macosx-debug.exe-CodeSigning>"]
+    outputs: ["<SoundScroller-arm64-apple-macosx-debug.exe>"]
+
+  "<SoundScroller-arm64-apple-macosx-debug.module>":
+    tool: phony
+    inputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/AudioRouter.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/MediaKeys.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/ScrollerApp.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/Volume.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/VolumeHUD.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/Modules/SoundScroller.swiftmodule"]
+    outputs: ["<SoundScroller-arm64-apple-macosx-debug.module>"]
+
+  "<SoundScrollerPackageTests-arm64-apple-macosx-debug.module>":
+    tool: phony
+    inputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.build/runner.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/Modules/SoundScrollerPackageTests.swiftmodule"]
+    outputs: ["<SoundScrollerPackageTests-arm64-apple-macosx-debug.module>"]
+
+  "<SoundScrollerPackageTests-arm64-apple-macosx-debug.test>":
+    tool: phony
+    inputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.xctest/Contents/MacOS/SoundScrollerPackageTests"]
+    outputs: ["<SoundScrollerPackageTests-arm64-apple-macosx-debug.test>"]
+
+  "<SoundScrollerTests-arm64-apple-macosx-debug.module>":
+    tool: phony
+    inputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerTests.build/VolumeTests.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/Modules/SoundScrollerTests.swiftmodule"]
+    outputs: ["<SoundScrollerTests-arm64-apple-macosx-debug.module>"]
+
+  "C.SoundScroller-arm64-apple-macosx-debug.exe":
+    tool: shell
+    inputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/AudioRouter.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/MediaKeys.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/ScrollerApp.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/Volume.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/VolumeHUD.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.product/Objects.LinkFileList"]
+    outputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller"]
+    description: "Linking ./.build/arm64-apple-macosx/debug/SoundScroller"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-L","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug","-o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller","-module-name","SoundScroller","-Xlinker","-no_warn_duplicate_libraries","-emit-executable","-Xlinker","-alias","-Xlinker","_SoundScroller_main","-Xlinker","_main","-Xlinker","-rpath","-Xlinker","@loader_path","@/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.product/Objects.LinkFileList","-Xlinker","-rpath","-Xlinker","/Library/Developer/CommandLineTools/usr/lib/swift-6.2/macosx","-target","arm64-apple-macosx14.0","-Xlinker","-add_ast_path","-Xlinker","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/Modules/SoundScroller.swiftmodule","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g"]
+
+  "C.SoundScroller-arm64-apple-macosx-debug.exe-entitlements":
+    tool: shell
+    inputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller-entitlement.plist"]
+    outputs: ["<SoundScroller-arm64-apple-macosx-debug.exe-CodeSigning>"]
+    description: "Applying debug entitlements to ./.build/arm64-apple-macosx/debug/SoundScroller"
+    args: ["codesign","--force","--sign","-","--entitlements","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller-entitlement.plist","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller"]
+
+  "C.SoundScroller-arm64-apple-macosx-debug.module":
+    tool: shell
+    inputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/AudioRouter.swift","/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/MediaKeys.swift","/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/ScrollerApp.swift","/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/Volume.swift","/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/VolumeHUD.swift","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/sources"]
+    outputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/AudioRouter.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/MediaKeys.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/ScrollerApp.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/Volume.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/VolumeHUD.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/Modules/SoundScroller.swiftmodule"]
+    description: "Compiling Swift Module 'SoundScroller' (5 sources)"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","SoundScroller","-emit-dependencies","-emit-module","-emit-module-path","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/Modules/SoundScroller.swiftmodule","-output-file-map","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/output-file-map.json","-incremental","-c","@/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/sources","-I","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx14.0","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-j12","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-Xfrontend","-entry-point-function-name","-Xfrontend","SoundScroller_main","-swift-version","6","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","sound_scroller"]
+
+  "C.SoundScrollerPackageTests-arm64-apple-macosx-debug.module":
+    tool: shell
+    inputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.derived/runner.swift","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/Modules/SoundScrollerTests.swiftmodule","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.build/sources"]
+    outputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.build/runner.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/Modules/SoundScrollerPackageTests.swiftmodule"]
+    description: "Compiling Swift Module 'SoundScrollerPackageTests' (1 sources)"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","SoundScrollerPackageTests","-emit-dependencies","-emit-module","-emit-module-path","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/Modules/SoundScrollerPackageTests.swiftmodule","-output-file-map","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.build/output-file-map.json","-parse-as-library","-incremental","-c","@/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.build/sources","-I","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx14.0","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-Xfrontend","-enable-cross-import-overlays","-j12","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-parse-as-library","-emit-objc-header","-emit-objc-header-path","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.build/include/SoundScrollerPackageTests-Swift.h","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","sound_scroller"]
+
+  "C.SoundScrollerPackageTests-arm64-apple-macosx-debug.test":
+    tool: shell
+    inputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/AudioRouter.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/MediaKeys.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/ScrollerApp.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/Volume.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller.build/VolumeHUD.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.build/runner.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerTests.build/VolumeTests.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.product/Objects.LinkFileList"]
+    outputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.xctest/Contents/MacOS/SoundScrollerPackageTests"]
+    description: "Linking ./.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.xctest/Contents/MacOS/SoundScrollerPackageTests"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-L","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug","-o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.xctest/Contents/MacOS/SoundScrollerPackageTests","-module-name","SoundScrollerPackageTests","-Xlinker","-no_warn_duplicate_libraries","-Xlinker","-bundle","-Xlinker","-rpath","-Xlinker","@loader_path/../../../","@/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.product/Objects.LinkFileList","-Xlinker","-rpath","-Xlinker","/Library/Developer/CommandLineTools/usr/lib/swift-6.2/macosx","-target","arm64-apple-macosx14.0","-Xlinker","-add_ast_path","-Xlinker","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/Modules/SoundScroller.swiftmodule","-Xlinker","-add_ast_path","-Xlinker","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/Modules/SoundScrollerPackageTests.swiftmodule","-Xlinker","-add_ast_path","-Xlinker","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/Modules/SoundScrollerTests.swiftmodule","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g"]
+
+  "C.SoundScrollerTests-arm64-apple-macosx-debug.module":
+    tool: shell
+    inputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/Tests/SoundScrollerTests/VolumeTests.swift","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScroller","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerTests.build/sources"]
+    outputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerTests.build/VolumeTests.swift.o","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/Modules/SoundScrollerTests.swiftmodule"]
+    description: "Compiling Swift Module 'SoundScrollerTests' (1 sources)"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","SoundScrollerTests","-emit-dependencies","-emit-module","-emit-module-path","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/Modules/SoundScrollerTests.swiftmodule","-output-file-map","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerTests.build/output-file-map.json","-parse-as-library","-incremental","-c","@/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerTests.build/sources","-I","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx14.0","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-Xfrontend","-enable-cross-import-overlays","-j12","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-parse-as-library","-swift-version","6","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","sound_scroller"]
+
+  "PackageStructure":
+    tool: package-structure-tool
+    inputs: ["/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/","/Users/tdawg/code-repositories/soundbar/sound-scroller/Tests/SoundScrollerTests/","/Users/tdawg/code-repositories/soundbar/sound-scroller/Package.swift","/Users/tdawg/code-repositories/soundbar/sound-scroller/Package.resolved"]
+    outputs: ["<PackageStructure>"]
+    description: "Planning build"
+    allow-missing-inputs: true
+

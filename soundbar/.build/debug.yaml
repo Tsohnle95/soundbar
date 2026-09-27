@@ -1,0 +1,168 @@
+client:
+  name: basic
+  file-system: device-agnostic
+tools: {}
+targets:
+  "PackageStructure": ["<PackageStructure>"]
+  "Soundbar-arm64-apple-macosx-debug.exe": ["<Soundbar-arm64-apple-macosx-debug.exe>"]
+  "Soundbar-arm64-apple-macosx-debug.module": ["<Soundbar-arm64-apple-macosx-debug.module>"]
+  "SoundbarCore-arm64-apple-macosx-debug.module": ["<SoundbarCore-arm64-apple-macosx-debug.module>"]
+  "SoundbarPackageTests-arm64-apple-macosx-debug.module": ["<SoundbarPackageTests-arm64-apple-macosx-debug.module>"]
+  "SoundbarPackageTests-arm64-apple-macosx-debug.test": ["<SoundbarPackageTests-arm64-apple-macosx-debug.test>"]
+  "SoundbarTests-arm64-apple-macosx-debug.module": ["<SoundbarTests-arm64-apple-macosx-debug.module>"]
+  "main": ["<Soundbar-arm64-apple-macosx-debug.exe>","<Soundbar-arm64-apple-macosx-debug.module>","<SoundbarCore-arm64-apple-macosx-debug.module>"]
+  "test": ["<Soundbar-arm64-apple-macosx-debug.exe>","<Soundbar-arm64-apple-macosx-debug.module>","<SoundbarCore-arm64-apple-macosx-debug.module>","<SoundbarPackageTests-arm64-apple-macosx-debug.test>","<SoundbarTests-arm64-apple-macosx-debug.module>"]
+default: "main"
+nodes:
+  "/Users/ty/coding-projects/soundbar/Sources/Soundbar/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+  "/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+  "/Users/ty/coding-projects/soundbar/Tests/SoundbarTests/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+  "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar":
+    is-mutated: true
+commands:
+  "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar-entitlement.plist":
+    tool: write-auxiliary-file
+    inputs: ["<entitlement-plist>","<com.apple.security.get-task-allow>"]
+    outputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar-entitlement.plist"]
+    description: "Write auxiliary file /Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar-entitlement.plist"
+
+  "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/ty/coding-projects/soundbar/Sources/Soundbar/AppRowView.swift","/Users/ty/coding-projects/soundbar/Sources/Soundbar/MixerApp.swift","/Users/ty/coding-projects/soundbar/Sources/Soundbar/MixerView.swift"]
+    outputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.build/sources"]
+    description: "Write auxiliary file /Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.build/sources"
+
+  "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.build/AppRowView.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.build/MixerApp.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.build/MixerView.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/AudioEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/DetectorEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/DeviceManager.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/GainMath.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/MockEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/Models.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/PersistenceStore.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/ProcessDetector.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/ProcessTap.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/RingBuffer.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/TapEngine.swift.o"]
+    outputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.product/Objects.LinkFileList"
+
+  "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/AudioEngine.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/DetectorEngine.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/DeviceManager.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/GainMath.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/MockEngine.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/Models.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/PersistenceStore.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/ProcessDetector.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/ProcessTap.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/RingBuffer.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/TapEngine.swift"]
+    outputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/sources"]
+    description: "Write auxiliary file /Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/sources"
+
+  "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.derived/runner.swift"]
+    outputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.build/sources"]
+    description: "Write auxiliary file /Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.build/sources"
+
+  "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.derived/runner.swift":
+    tool: test-entry-point-tool
+    inputs: []
+    outputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.derived/runner.swift"]
+
+  "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/AudioEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/DetectorEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/DeviceManager.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/GainMath.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/MockEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/Models.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/PersistenceStore.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/ProcessDetector.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/ProcessTap.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/RingBuffer.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/TapEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.build/runner.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/GainMathTests.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/PersistenceTests.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/RingBufferTests.swift.o"]
+    outputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.product/Objects.LinkFileList"
+
+  "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/ty/coding-projects/soundbar/Tests/SoundbarTests/GainMathTests.swift","/Users/ty/coding-projects/soundbar/Tests/SoundbarTests/PersistenceTests.swift","/Users/ty/coding-projects/soundbar/Tests/SoundbarTests/RingBufferTests.swift"]
+    outputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/sources"]
+    description: "Write auxiliary file /Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/sources"
+
+  "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt":
+    tool: write-auxiliary-file
+    inputs: ["<swift-get-version>","/Library/Developer/CommandLineTools/usr/bin/swiftc"]
+    outputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"]
+    always-out-of-date: "true"
+    description: "Write auxiliary file /Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+
+  "<Soundbar-arm64-apple-macosx-debug.exe>":
+    tool: phony
+    inputs: ["<Soundbar-arm64-apple-macosx-debug.exe-CodeSigning>"]
+    outputs: ["<Soundbar-arm64-apple-macosx-debug.exe>"]
+
+  "<Soundbar-arm64-apple-macosx-debug.module>":
+    tool: phony
+    inputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.build/AppRowView.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.build/MixerApp.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.build/MixerView.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/Soundbar.swiftmodule"]
+    outputs: ["<Soundbar-arm64-apple-macosx-debug.module>"]
+
+  "<SoundbarCore-arm64-apple-macosx-debug.module>":
+    tool: phony
+    inputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/AudioEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/DetectorEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/DeviceManager.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/GainMath.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/MockEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/Models.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/PersistenceStore.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/ProcessDetector.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/ProcessTap.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/RingBuffer.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/TapEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/SoundbarCore.swiftmodule"]
+    outputs: ["<SoundbarCore-arm64-apple-macosx-debug.module>"]
+
+  "<SoundbarPackageTests-arm64-apple-macosx-debug.module>":
+    tool: phony
+    inputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.build/runner.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/SoundbarPackageTests.swiftmodule"]
+    outputs: ["<SoundbarPackageTests-arm64-apple-macosx-debug.module>"]
+
+  "<SoundbarPackageTests-arm64-apple-macosx-debug.test>":
+    tool: phony
+    inputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.xctest/Contents/MacOS/SoundbarPackageTests"]
+    outputs: ["<SoundbarPackageTests-arm64-apple-macosx-debug.test>"]
+
+  "<SoundbarTests-arm64-apple-macosx-debug.module>":
+    tool: phony
+    inputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/GainMathTests.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/PersistenceTests.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/RingBufferTests.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/SoundbarTests.swiftmodule"]
+    outputs: ["<SoundbarTests-arm64-apple-macosx-debug.module>"]
+
+  "C.Soundbar-arm64-apple-macosx-debug.exe":
+    tool: shell
+    inputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.build/AppRowView.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.build/MixerApp.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.build/MixerView.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/AudioEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/DetectorEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/DeviceManager.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/GainMath.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/MockEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/Models.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/PersistenceStore.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/ProcessDetector.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/ProcessTap.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/RingBuffer.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/TapEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.product/Objects.LinkFileList"]
+    outputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar"]
+    description: "Linking ./.build/arm64-apple-macosx/debug/Soundbar"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-L","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug","-o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar","-module-name","Soundbar","-Xlinker","-no_warn_duplicate_libraries","-emit-executable","-Xlinker","-alias","-Xlinker","_Soundbar_main","-Xlinker","_main","-Xlinker","-rpath","-Xlinker","@loader_path","@/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.product/Objects.LinkFileList","-Xlinker","-rpath","-Xlinker","/Library/Developer/CommandLineTools/usr/lib/swift-6.2/macosx","-target","arm64-apple-macosx14.0","-Xlinker","-add_ast_path","-Xlinker","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/Soundbar.swiftmodule","-Xlinker","-add_ast_path","-Xlinker","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/SoundbarCore.swiftmodule","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g"]
+
+  "C.Soundbar-arm64-apple-macosx-debug.exe-entitlements":
+    tool: shell
+    inputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar-entitlement.plist"]
+    outputs: ["<Soundbar-arm64-apple-macosx-debug.exe-CodeSigning>"]
+    description: "Applying debug entitlements to ./.build/arm64-apple-macosx/debug/Soundbar"
+    args: ["codesign","--force","--sign","-","--entitlements","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar-entitlement.plist","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar"]
+
+  "C.Soundbar-arm64-apple-macosx-debug.module":
+    tool: shell
+    inputs: ["/Users/ty/coding-projects/soundbar/Sources/Soundbar/AppRowView.swift","/Users/ty/coding-projects/soundbar/Sources/Soundbar/MixerApp.swift","/Users/ty/coding-projects/soundbar/Sources/Soundbar/MixerView.swift","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/SoundbarCore.swiftmodule","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.build/sources"]
+    outputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.build/AppRowView.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.build/MixerApp.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.build/MixerView.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/Soundbar.swiftmodule"]
+    description: "Compiling Swift Module 'Soundbar' (3 sources)"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","Soundbar","-emit-dependencies","-emit-module","-emit-module-path","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/Soundbar.swiftmodule","-output-file-map","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.build/output-file-map.json","-incremental","-c","@/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Soundbar.build/sources","-I","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx14.0","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-j12","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-Xfrontend","-entry-point-function-name","-Xfrontend","Soundbar_main","-swift-version","6","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","soundbar"]
+
+  "C.SoundbarCore-arm64-apple-macosx-debug.module":
+    tool: shell
+    inputs: ["/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/AudioEngine.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/DetectorEngine.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/DeviceManager.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/GainMath.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/MockEngine.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/Models.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/PersistenceStore.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/ProcessDetector.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/ProcessTap.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/RingBuffer.swift","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/TapEngine.swift","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/sources"]
+    outputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/AudioEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/DetectorEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/DeviceManager.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/GainMath.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/MockEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/Models.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/PersistenceStore.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/ProcessDetector.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/ProcessTap.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/RingBuffer.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/TapEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/SoundbarCore.swiftmodule"]
+    description: "Compiling Swift Module 'SoundbarCore' (11 sources)"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","SoundbarCore","-emit-dependencies","-emit-module","-emit-module-path","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/SoundbarCore.swiftmodule","-output-file-map","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/output-file-map.json","-parse-as-library","-incremental","-c","@/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/sources","-I","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx14.0","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-j12","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-parse-as-library","-emit-objc-header","-emit-objc-header-path","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/include/SoundbarCore-Swift.h","-swift-version","6","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","soundbar"]
+
+  "C.SoundbarPackageTests-arm64-apple-macosx-debug.module":
+    tool: shell
+    inputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.derived/runner.swift","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/SoundbarTests.swiftmodule","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.build/sources"]
+    outputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.build/runner.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/SoundbarPackageTests.swiftmodule"]
+    description: "Compiling Swift Module 'SoundbarPackageTests' (1 sources)"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","SoundbarPackageTests","-emit-dependencies","-emit-module","-emit-module-path","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/SoundbarPackageTests.swiftmodule","-output-file-map","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.build/output-file-map.json","-parse-as-library","-incremental","-c","@/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.build/sources","-I","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx14.0","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-Xfrontend","-enable-cross-import-overlays","-j12","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-parse-as-library","-emit-objc-header","-emit-objc-header-path","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.build/include/SoundbarPackageTests-Swift.h","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","soundbar"]
+
+  "C.SoundbarPackageTests-arm64-apple-macosx-debug.test":
+    tool: shell
+    inputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/AudioEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/DetectorEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/DeviceManager.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/GainMath.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/MockEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/Models.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/PersistenceStore.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/ProcessDetector.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/ProcessTap.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/RingBuffer.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarCore.build/TapEngine.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.build/runner.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/GainMathTests.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/PersistenceTests.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/RingBufferTests.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.product/Objects.LinkFileList"]
+    outputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.xctest/Contents/MacOS/SoundbarPackageTests"]
+    description: "Linking ./.build/arm64-apple-macosx/debug/SoundbarPackageTests.xctest/Contents/MacOS/SoundbarPackageTests"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-L","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug","-o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.xctest/Contents/MacOS/SoundbarPackageTests","-module-name","SoundbarPackageTests","-Xlinker","-no_warn_duplicate_libraries","-Xlinker","-bundle","-Xlinker","-rpath","-Xlinker","@loader_path/../../../","@/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarPackageTests.product/Objects.LinkFileList","-Xlinker","-rpath","-Xlinker","/Library/Developer/CommandLineTools/usr/lib/swift-6.2/macosx","-target","arm64-apple-macosx14.0","-Xlinker","-add_ast_path","-Xlinker","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/SoundbarCore.swiftmodule","-Xlinker","-add_ast_path","-Xlinker","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/SoundbarPackageTests.swiftmodule","-Xlinker","-add_ast_path","-Xlinker","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/SoundbarTests.swiftmodule","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g"]
+
+  "C.SoundbarTests-arm64-apple-macosx-debug.module":
+    tool: shell
+    inputs: ["/Users/ty/coding-projects/soundbar/Tests/SoundbarTests/GainMathTests.swift","/Users/ty/coding-projects/soundbar/Tests/SoundbarTests/PersistenceTests.swift","/Users/ty/coding-projects/soundbar/Tests/SoundbarTests/RingBufferTests.swift","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/SoundbarCore.swiftmodule","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/sources"]
+    outputs: ["/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/GainMathTests.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/PersistenceTests.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/RingBufferTests.swift.o","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/SoundbarTests.swiftmodule"]
+    description: "Compiling Swift Module 'SoundbarTests' (3 sources)"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","SoundbarTests","-emit-dependencies","-emit-module","-emit-module-path","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules/SoundbarTests.swiftmodule","-output-file-map","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/output-file-map.json","-parse-as-library","-incremental","-c","@/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/sources","-I","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx14.0","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-Xfrontend","-enable-cross-import-overlays","-j12","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-parse-as-library","-swift-version","6","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","soundbar"]
+
+  "PackageStructure":
+    tool: package-structure-tool
+    inputs: ["/Users/ty/coding-projects/soundbar/Sources/Soundbar/","/Users/ty/coding-projects/soundbar/Sources/SoundbarCore/","/Users/ty/coding-projects/soundbar/Tests/SoundbarTests/","/Users/ty/coding-projects/soundbar/Package.swift","/Users/ty/coding-projects/soundbar/Package.resolved"]
+    outputs: ["<PackageStructure>"]
+    description: "Planning build"
+    allow-missing-inputs: true
+

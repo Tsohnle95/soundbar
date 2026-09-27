@@ -1,0 +1,49 @@
+{
+  "" : {
+    "diagnostics" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/SoundbarTests-primary.dia",
+    "emit-module-dependencies" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/SoundbarTests-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/SoundbarTests-primary-emit-module.dia",
+    "pch" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/SoundbarTests-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/SoundbarTests-primary.swiftdeps"
+  },
+  "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/DerivedSources/test_entry_point.swift" : {
+    "const-values" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/test_entry_point.swiftconstvalues",
+    "dependencies" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/test_entry_point.d",
+    "diagnostics" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/test_entry_point.dia",
+    "index-unit-output-path" : "/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/test_entry_point.o",
+    "llvm-bc" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/test_entry_point.bc",
+    "object" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/test_entry_point.o",
+    "swift-dependencies" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/test_entry_point.swiftdeps",
+    "swiftmodule" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/test_entry_point~partial.swiftmodule"
+  },
+  "/Users/tdawg/code-repositories/soundbar/soundbar/Tests/SoundbarTests/GainMathTests.swift" : {
+    "const-values" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/GainMathTests.swiftconstvalues",
+    "dependencies" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/GainMathTests.d",
+    "diagnostics" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/GainMathTests.dia",
+    "index-unit-output-path" : "/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/GainMathTests.o",
+    "llvm-bc" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/GainMathTests.bc",
+    "object" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/GainMathTests.o",
+    "swift-dependencies" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/GainMathTests.swiftdeps",
+    "swiftmodule" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/GainMathTests~partial.swiftmodule"
+  },
+  "/Users/tdawg/code-repositories/soundbar/soundbar/Tests/SoundbarTests/PersistenceTests.swift" : {
+    "const-values" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/PersistenceTests.swiftconstvalues",
+    "dependencies" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/PersistenceTests.d",
+    "diagnostics" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/PersistenceTests.dia",
+    "index-unit-output-path" : "/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/PersistenceTests.o",
+    "llvm-bc" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/PersistenceTests.bc",
+    "object" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/PersistenceTests.o",
+    "swift-dependencies" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/PersistenceTests.swiftdeps",
+    "swiftmodule" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/PersistenceTests~partial.swiftmodule"
+  },
+  "/Users/tdawg/code-repositories/soundbar/soundbar/Tests/SoundbarTests/RingBufferTests.swift" : {
+    "const-values" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/RingBufferTests.swiftconstvalues",
+    "dependencies" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/RingBufferTests.d",
+    "diagnostics" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/RingBufferTests.dia",
+    "index-unit-output-path" : "/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/RingBufferTests.o",
+    "llvm-bc" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/RingBufferTests.bc",
+    "object" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/RingBufferTests.o",
+    "swift-dependencies" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/RingBufferTests.swiftdeps",
+    "swiftmodule" : "/Users/tdawg/code-repositories/soundbar/soundbar/.build/out/Intermediates.noindex/Soundbar.build/Debug/SoundbarTests-p.build/Objects-normal/arm64/RingBufferTests~partial.swiftmodule"
+  }
+}

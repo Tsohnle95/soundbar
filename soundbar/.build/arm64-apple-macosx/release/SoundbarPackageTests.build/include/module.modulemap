@@ -1,0 +1,3 @@
+module SoundbarPackageTests {
+    header "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarPackageTests.build/include/SoundbarPackageTests-Swift.h"
+}

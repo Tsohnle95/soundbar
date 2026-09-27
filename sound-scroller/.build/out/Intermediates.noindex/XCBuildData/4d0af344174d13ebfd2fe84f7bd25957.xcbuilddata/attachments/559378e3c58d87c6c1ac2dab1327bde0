@@ -1,0 +1,4 @@
+module SoundScroller {
+header "SoundScroller-Swift.h"
+export *
+}

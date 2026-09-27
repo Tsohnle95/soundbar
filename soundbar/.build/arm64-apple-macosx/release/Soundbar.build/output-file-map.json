@@ -1,0 +1,25 @@
+{
+  "": {
+    "dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/Soundbar.build/Soundbar.d",
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/Soundbar.build/Soundbar.o",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/Soundbar.build/primary.swiftdeps"
+  },
+  "/Users/ty/coding-projects/soundbar/Sources/Soundbar/AppRowView.swift": {
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/Soundbar.build/AppRowView.swift.o",
+    "swiftmodule": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/Soundbar.build/AppRowView~partial.swiftmodule",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/Soundbar.build/AppRowView.swiftdeps",
+    "diagnostics": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/Soundbar.build/AppRowView.dia"
+  },
+  "/Users/ty/coding-projects/soundbar/Sources/Soundbar/MixerApp.swift": {
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/Soundbar.build/MixerApp.swift.o",
+    "swiftmodule": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/Soundbar.build/MixerApp~partial.swiftmodule",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/Soundbar.build/MixerApp.swiftdeps",
+    "diagnostics": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/Soundbar.build/MixerApp.dia"
+  },
+  "/Users/ty/coding-projects/soundbar/Sources/Soundbar/MixerView.swift": {
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/Soundbar.build/MixerView.swift.o",
+    "swiftmodule": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/Soundbar.build/MixerView~partial.swiftmodule",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/Soundbar.build/MixerView.swiftdeps",
+    "diagnostics": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/Soundbar.build/MixerView.dia"
+  }
+}

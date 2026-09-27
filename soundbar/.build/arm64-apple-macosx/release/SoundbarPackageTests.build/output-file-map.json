@@ -1,0 +1,13 @@
+{
+  "": {
+    "dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarPackageTests.build/SoundbarPackageTests.d",
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarPackageTests.build/SoundbarPackageTests.o",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarPackageTests.build/primary.swiftdeps"
+  },
+  "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarPackageTests.derived/runner.swift": {
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarPackageTests.build/runner.swift.o",
+    "swiftmodule": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarPackageTests.build/runner~partial.swiftmodule",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarPackageTests.build/runner.swiftdeps",
+    "diagnostics": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarPackageTests.build/runner.dia"
+  }
+}

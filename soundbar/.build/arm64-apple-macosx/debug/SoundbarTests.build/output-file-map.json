@@ -1,0 +1,26 @@
+{
+  "": {
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/primary.swiftdeps"
+  },
+  "/Users/ty/coding-projects/soundbar/Tests/SoundbarTests/GainMathTests.swift": {
+    "dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/GainMathTests.d",
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/GainMathTests.swift.o",
+    "swiftmodule": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/GainMathTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/GainMathTests.swiftdeps",
+    "diagnostics": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/GainMathTests.dia"
+  },
+  "/Users/ty/coding-projects/soundbar/Tests/SoundbarTests/PersistenceTests.swift": {
+    "dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/PersistenceTests.d",
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/PersistenceTests.swift.o",
+    "swiftmodule": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/PersistenceTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/PersistenceTests.swiftdeps",
+    "diagnostics": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/PersistenceTests.dia"
+  },
+  "/Users/ty/coding-projects/soundbar/Tests/SoundbarTests/RingBufferTests.swift": {
+    "dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/RingBufferTests.d",
+    "object": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/RingBufferTests.swift.o",
+    "swiftmodule": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/RingBufferTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/RingBufferTests.swiftdeps",
+    "diagnostics": "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/debug/SoundbarTests.build/RingBufferTests.dia"
+  }
+}

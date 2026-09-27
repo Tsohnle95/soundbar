@@ -1,0 +1,46 @@
+{
+  "" : {
+    "const-values" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/SoundScroller-primary.swiftconstvalues",
+    "dependencies" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/SoundScroller-primary.d",
+    "diagnostics" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/SoundScroller-primary.dia",
+    "emit-module-dependencies" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/SoundScroller-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/SoundScroller-primary-emit-module.dia",
+    "pch" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/SoundScroller-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/SoundScroller-primary.swiftdeps"
+  },
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/AudioRouter.swift" : {
+    "index-unit-output-path" : "/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/AudioRouter.o",
+    "llvm-bc" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/AudioRouter.bc",
+    "object" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/AudioRouter.o"
+  },
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/CoreHIDWheel.swift" : {
+    "index-unit-output-path" : "/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/CoreHIDWheel.o",
+    "llvm-bc" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/CoreHIDWheel.bc",
+    "object" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/CoreHIDWheel.o"
+  },
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/CorsairWheel.swift" : {
+    "index-unit-output-path" : "/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/CorsairWheel.o",
+    "llvm-bc" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/CorsairWheel.bc",
+    "object" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/CorsairWheel.o"
+  },
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/MediaKeys.swift" : {
+    "index-unit-output-path" : "/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/MediaKeys.o",
+    "llvm-bc" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/MediaKeys.bc",
+    "object" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/MediaKeys.o"
+  },
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/ScrollerApp.swift" : {
+    "index-unit-output-path" : "/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/ScrollerApp.o",
+    "llvm-bc" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/ScrollerApp.bc",
+    "object" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/ScrollerApp.o"
+  },
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/Volume.swift" : {
+    "index-unit-output-path" : "/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/Volume.o",
+    "llvm-bc" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/Volume.bc",
+    "object" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/Volume.o"
+  },
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/Sources/SoundScroller/VolumeHUD.swift" : {
+    "index-unit-output-path" : "/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/VolumeHUD.o",
+    "llvm-bc" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/VolumeHUD.bc",
+    "object" : "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/out/Intermediates.noindex/SoundScroller.build/Release/SoundScroller-p.build/Objects-normal/arm64/VolumeHUD.o"
+  }
+}

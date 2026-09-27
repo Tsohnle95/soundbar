@@ -1,0 +1,11 @@
+{
+  "": {
+    "swift-dependencies": "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.build/primary.swiftdeps"
+  },
+  "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.derived/runner.swift": {
+    "dependencies": "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.build/runner.d",
+    "object": "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.build/runner.swift.o",
+    "swiftmodule": "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.build/runner~partial.swiftmodule",
+    "swift-dependencies": "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.build/runner.swiftdeps",
+    "diagnostics": "/Users/tdawg/code-repositories/soundbar/sound-scroller/.build/arm64-apple-macosx/debug/SoundScrollerPackageTests.build/runner.dia"  }
+}
