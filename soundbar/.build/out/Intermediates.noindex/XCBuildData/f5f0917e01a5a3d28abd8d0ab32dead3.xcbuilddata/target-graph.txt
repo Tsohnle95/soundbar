@@ -1,7 +1,0 @@
-Target dependency graph (3 targets)
-Target 'AllExcludingTests' in project 'Aggregate'
-➜ Explicit dependency on target 'Soundbar-product' in project 'Soundbar'
-➜ Explicit dependency on target 'SoundbarCore' in project 'Soundbar'
-Target 'Soundbar-product' in project 'Soundbar'
-➜ Explicit dependency on target 'SoundbarCore' in project 'Soundbar'
-Target 'SoundbarCore' in project 'Soundbar' (no dependencies)

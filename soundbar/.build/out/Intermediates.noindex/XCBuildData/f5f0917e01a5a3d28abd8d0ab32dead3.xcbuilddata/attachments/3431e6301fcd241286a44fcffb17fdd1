@@ -1,4 +1,0 @@
-module SoundbarCore {
-header "SoundbarCore-Swift.h"
-export *
-}

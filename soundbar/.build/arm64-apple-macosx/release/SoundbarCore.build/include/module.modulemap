@@ -1,3 +1,0 @@
-module SoundbarCore {
-    header "/Users/ty/coding-projects/soundbar/.build/arm64-apple-macosx/release/SoundbarCore.build/include/SoundbarCore-Swift.h"
-}
