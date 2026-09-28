@@ -7,18 +7,20 @@ struct SoundbarApp: App {
 
     var body: some Scene {
         MenuBarExtra("Soundbar", systemImage: "speaker.wave.2.fill") {
-            MixerView(engine: engineHolder.engine)
-                .frame(width: 320)
+            MixerView(holder: engineHolder, keyboard: engineHolder.keyboard)
+                .frame(width: 340)
         }
         .menuBarExtraStyle(.window)
     }
 }
 
-/// Holds the engine as an ObservableObject so SwiftUI refreshes on audio changes.
-/// Bundled app defaults to real taps. Set SOUNDBAR_ENGINE=mock|detector to override for dev.
+/// Holds the engine + keyboard input as ObservableObjects so SwiftUI refreshes on
+/// audio changes. Bundled app defaults to real taps. Set `SOUNDBAR_ENGINE=mock|detector`
+/// to override for dev.
 @MainActor
 final class EngineHolder: ObservableObject {
     let engine: any AudioEngine
+    let keyboard: KeyboardController
 
     init() {
         let mode = ProcessInfo.processInfo.environment["SOUNDBAR_ENGINE"]?.lowercased() ?? "tap"
@@ -30,10 +32,10 @@ final class EngineHolder: ObservableObject {
         default:
             engine = TapEngine()
         }
+        keyboard = KeyboardController(engine: engine)
         engine.onChange = { [weak self] in self?.objectWillChange.send() }
         engine.start()
     }
-
     deinit {
         // Engine stop needs MainActor; best-effort (app is terminating anyway).
     }

@@ -86,25 +86,33 @@ public final class DeviceManager: Sendable {
 
     // MARK: Master volume
 
+    /// Reads the default output's volume. Prefers per-channel 1/2 (which the
+    /// virtual output and most USB devices expose) and averages them, then
+    /// falls back to the master element.
     public func masterVolume() -> Float? {
         let device = defaultOutputDevice()
         guard device != kAudioObjectUnknown else { return nil }
+        var channels: [Float] = []
+        for element: UInt32 in [1, 2] {
+            if let v = readVolume(device, element: element) { channels.append(v) }
+        }
+        if channels.count == 2 {
+            return min(1.0, max(0.0, channels.reduce(0, +) / 2))
+        }
+        if let v = readVolume(device, element: kAudioObjectPropertyElementMain) { return v }
+        return channels.first
+    }
+
+    private func readVolume(_ device: AudioObjectID, element: UInt32) -> Float? {
         var addr = AudioObjectPropertyAddress(
             mSelector: kAudioDevicePropertyVolumeScalar,
             mScope: kAudioDevicePropertyScopeOutput,
-            mElement: kAudioObjectPropertyElementMain // channel 0 = master on most devices
+            mElement: element
         )
-        // Fall back to channel 1 if master element unsupported.
         var vol: Float32 = 0
         var size = UInt32(MemoryLayout<Float32>.size)
-        if AudioObjectGetPropertyData(device, &addr, 0, nil, &size, &vol) == noErr {
-            return vol
-        }
-        addr.mElement = 1
-        if AudioObjectGetPropertyData(device, &addr, 0, nil, &size, &vol) == noErr {
-            return vol
-        }
-        return nil
+        guard AudioObjectGetPropertyData(device, &addr, 0, nil, &size, &vol) == noErr else { return nil }
+        return vol
     }
 
     @discardableResult
@@ -112,22 +120,53 @@ public final class DeviceManager: Sendable {
         let device = defaultOutputDevice()
         guard device != kAudioObjectUnknown else { return false }
         let v = min(1.0, max(0.0, value))
-        let vol = Float32(v)
-        var ok = false
-        for element: UInt32 in [kAudioObjectPropertyElementMain, 1, 2] {
+
+        // Prefer per-channel 1/2: this is what the virtual output uses for its
+        // single "total volume" and what the macOS volume keys drive.
+        var wroteAny = false
+        var wroteBoth = true
+        for element: UInt32 in [1, 2] {
+            if writeVolume(device, element: element, value: v) {
+                wroteAny = true
+            } else {
+                wroteBoth = false
+            }
+        }
+        if wroteBoth { return true }
+        if writeVolume(device, element: kAudioObjectPropertyElementMain, value: v) { return true }
+        return wroteAny || writeVolume(device, element: 1, value: v)
+    }
+
+    private func writeVolume(_ device: AudioObjectID, element: UInt32, value: Float) -> Bool {
+        var addr = AudioObjectPropertyAddress(
+            mSelector: kAudioDevicePropertyVolumeScalar,
+            mScope: kAudioDevicePropertyScopeOutput,
+            mElement: element
+        )
+        guard AudioObjectHasProperty(device, &addr) else { return false }
+        var settable = DarwinBoolean(false)
+        guard AudioObjectIsPropertySettable(device, &addr, &settable) == noErr, settable.boolValue else { return false }
+        var mutable = Float32(value)
+        return AudioObjectSetPropertyData(device, &addr, 0, nil, UInt32(MemoryLayout<Float32>.size), &mutable) == noErr
+    }
+
+    /// True when the default output has a settable system volume (so the master
+    /// slider and the macOS volume keys actually do something).
+    public func defaultOutputHasSettableVolume() -> Bool {
+        let device = defaultOutputDevice()
+        guard device != kAudioObjectUnknown else { return false }
+        for element: UInt32 in [1, 2] {
             var addr = AudioObjectPropertyAddress(
                 mSelector: kAudioDevicePropertyVolumeScalar,
                 mScope: kAudioDevicePropertyScopeOutput,
                 mElement: element
             )
-            if AudioObjectHasProperty(device, &addr) {
-                var mutable = vol
-                if AudioObjectSetPropertyData(device, &addr, 0, nil, UInt32(MemoryLayout<Float32>.size), &mutable) == noErr {
-                    ok = true
-                }
-            }
+            var settable = DarwinBoolean(false)
+            guard AudioObjectHasProperty(device, &addr),
+                  AudioObjectIsPropertySettable(device, &addr, &settable) == noErr,
+                  settable.boolValue else { return false }
         }
-        return ok
+        return true
     }
 
     public func setDefaultOutputDevice(_ device: AudioObjectID) -> Bool {

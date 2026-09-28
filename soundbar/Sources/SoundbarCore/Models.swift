@@ -2,20 +2,40 @@ import CoreAudio
 import Foundation
 
 /// One sounding app row in the mixer.
+///
+/// Rows are keyed by a stable app identity (bundle ID, or `pid:<pid>` fallback)
+/// and carry every HAL output process that belongs to the app, so a browser or
+/// Electron app whose audio comes from a helper process is still one slider.
 public struct AppAudioInfo: Identifiable, Hashable, Sendable {
-    public let pid: pid_t
-    public var id: pid_t { pid }
+    /// Stable identity across refreshes and launches.
+    public let key: String
+    public var id: String { key }
     public var bundleID: String?
     public var appName: String
+    /// Every process currently producing output for this app.
+    public var pids: [pid_t]
     public var volume: Float // 0.0 ... 2.0 (1.0 = 100%)
     public var isMuted: Bool
 
-    public init(pid: pid_t, bundleID: String? = nil, appName: String, volume: Float = 1.0, isMuted: Bool = false) {
-        self.pid = pid
+    public init(
+        key: String,
+        bundleID: String? = nil,
+        appName: String,
+        pids: [pid_t],
+        volume: Float = 1.0,
+        isMuted: Bool = false
+    ) {
+        self.key = key
         self.bundleID = bundleID
         self.appName = appName
+        self.pids = pids
         self.volume = volume
         self.isMuted = isMuted
+    }
+
+    /// Identity for a bundle ID, or a per-process fallback for bundle-less clients.
+    public static func identity(bundleID: String?, pid: pid_t) -> String {
+        bundleID ?? "pid:\(pid)"
     }
 }
 

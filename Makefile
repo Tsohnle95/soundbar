@@ -2,15 +2,14 @@
 
 build:
 	cd soundbar && swift build
-	cd sound-scroller && swift build
 
 test:
 	cd soundbar && swift test
-	cd sound-scroller && swift test
 
+# Packages Soundbar.app with the per-app mixer, total volume, keyboard input,
+# and the bundled (optional) Proxy Audio Device installer.
 apps:
 	cd soundbar && ./scripts/build-app.sh
-	cd sound-scroller && ./scripts/build-app.sh
 
 run-mock:
 	cd soundbar && SOUNDBAR_ENGINE=mock swift run Soundbar
@@ -23,4 +22,3 @@ run-tap:
 
 clean:
 	cd soundbar && swift package clean
-	cd sound-scroller && swift package clean

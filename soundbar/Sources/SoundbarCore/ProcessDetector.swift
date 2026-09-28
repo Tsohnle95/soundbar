@@ -41,25 +41,55 @@ public final class ProcessDetector: Sendable {
     }
 
     /// Full rows for UI, resolving names/icons via NSRunningApplication.
+    /// Groups every output process of the same app into one row (browsers and
+    /// Electron apps emit audio from helper processes). Hides this process's own
+    /// aggregate and bundle-less system clients so the list only shows real apps.
     /// Must be called from main thread (uses AppKit).
     @MainActor
-    public func soundingApps(saved: (String?) -> (volume: Float, muted: Bool)? = { _ in nil }) -> [AppAudioInfo] {
+    public func soundingApps() -> [AppAudioInfo] {
         let pairs = allClientProcesses().filter { isRunningOutput($0.procID) }
-        var seen = Set<pid_t>()
-        var out: [AppAudioInfo] = []
-        for (proc, pid) in pairs {
-            if seen.contains(pid) { continue }
-            seen.insert(pid)
-            let app = NSRunningApplication(processIdentifier: pid)
-            let bundleID = app?.bundleIdentifier
-            let name = app?.localizedName ?? "PID \(pid)"
-            _ = proc
-            var volume: Float = 1.0
-            var muted = false
-            if let s = saved(bundleID) { volume = s.volume; muted = s.muted }
-            out.append(AppAudioInfo(pid: pid, bundleID: bundleID, appName: name, volume: volume, isMuted: muted))
+        let selfPID = getpid()
+
+        struct Group {
+            var bundleID: String?
+            var name: String
+            var pids: [pid_t]
+        }
+        var groups: [String: Group] = [:]
+        var order: [String] = []
+
+        for (_, pid) in pairs {
+            if pid == selfPID { continue }
+            guard let app = NSRunningApplication(processIdentifier: pid) else { continue }
+            let bundleID = app.bundleIdentifier
+            // Group by the app's stable identity; bundle-less apps fall back to
+            // a per-process row.
+            let key = AppAudioInfo.identity(bundleID: bundleID, pid: pid)
+            let name = app.localizedName ?? bundleID ?? "PID \(pid)"
+            if groups[key] == nil {
+                groups[key] = Group(bundleID: bundleID, name: name, pids: [])
+                order.append(key)
+            }
+            if !(groups[key]!.pids.contains(pid)) {
+                groups[key]!.pids.append(pid)
+            }
+        }
+
+        let out = order.compactMap { key -> AppAudioInfo? in
+            guard let g = groups[key] else { return nil }
+            return AppAudioInfo(
+                key: key,
+                bundleID: g.bundleID,
+                appName: g.name,
+                pids: g.pids.sorted()
+            )
         }
         return out.sorted { $0.appName.localizedCaseInsensitiveCompare($1.appName) == .orderedAscending }
+    }
+
+    /// Resolves the HAL process objects for every pid in an app row.
+    public func processObjectIDs(forPIDs pids: [pid_t]) -> [AudioObjectID] {
+        pids.compactMap { processObjectID(forPID: $0) }
     }
 
     // MARK: - HAL helpers

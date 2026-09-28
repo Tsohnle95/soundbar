@@ -32,7 +32,17 @@ public final class GainCell: @unchecked Sendable {
 @available(macOS 14.2, *)
 public enum TapFactory {
     public static func makeTap(forProcess procObj: AudioObjectID, name: String) throws -> (tapID: AudioObjectID, uid: String) {
-        let desc = CATapDescription(stereoMixdownOfProcesses: [procObj])
+        try makeTap(forProcesses: [procObj], name: name)
+    }
+
+    /// Creates one tap that mixdowns every process belonging to a single app.
+    /// Browsers/Electron emit audio from helper processes; tapping all of the
+    /// app's process objects keeps one slider for the whole app.
+    public static func makeTap(forProcesses procObjs: [AudioObjectID], name: String) throws -> (tapID: AudioObjectID, uid: String) {
+        guard !procObjs.isEmpty else {
+            throw TapError.createFailed(kAudioHardwareBadObjectError)
+        }
+        let desc = CATapDescription(stereoMixdownOfProcesses: procObjs)
         let uuid = UUID()
         desc.uuid = uuid
         desc.muteBehavior = CATapMuteBehavior.mutedWhenTapped

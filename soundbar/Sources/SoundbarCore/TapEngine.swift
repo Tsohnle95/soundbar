@@ -1,19 +1,21 @@
 import CoreAudio
 import Foundation
 
-/// Phase 3: real per-app gain via process taps + ONE shared mixer aggregate.
+/// Real per-app gain via process taps + ONE shared mixer aggregate, plus total
+/// volume via the virtual output.
 ///
-/// Architecture (this is the fix for "dragging one slider mutes everything"):
-/// each adjusted app gets its own CATapDescription (mutedWhenTapped, private),
-/// but ALL taps feed a SINGLE aggregate device alongside the real output
-/// device, with ONE IOProc that sums tap* gain into the output.
+/// Architecture:
+/// each adjusted app gets ONE CATapDescription covering every HAL process that
+/// belongs to it (`mutedWhenTapped`, private), and ALL taps feed a SINGLE
+/// aggregate device alongside the real output device, with ONE IOProc that sums
+/// tap* gain into the output. One tap per app (not per pid) is what makes
+/// browsers and Electron apps controllable from a single slider.
 ///
-/// The old design built one aggregate per app, each embedding the same output
-/// device with its own IOProc. N aggregates driving the same hardware fight
-/// over the output buffers — each overwrites the others, so only one source
-/// is audible at a time (and moving a slider can silence everything).
+/// Total volume is the default output device's system volume. When the Proxy
+/// Audio Device from Sound Scroller is installed it is selected as the default
+/// output, which gives the whole system a real, settable volume stage.
 ///
-/// macOS 14.2+. Falls back to detector behavior when taps unavailable
+/// macOS 14.2+. Falls back to detector behavior when taps are unavailable
 /// (permission denial, old OS).
 @MainActor
 public final class TapEngine: AudioEngine {
@@ -21,14 +23,17 @@ public final class TapEngine: AudioEngine {
     public private(set) var devices: [AudioDeviceInfo] = []
     public private(set) var masterVolume: Float = 1.0
     public private(set) var tapError: String? = nil
+    public var audioSupportInstalled: Bool { proxyOutput.isInstalled }
     public var onChange: (() -> Void)?
 
     private let detector = ProcessDetector()
     private let devicesMgr = DeviceManager()
+    private let proxyOutput = ProxyOutput()
     private let store = PersistenceStore()
     private var timer: Timer?
+    private var didEnsureProxy = false
 
-    // One tap object per adjusted app (pid -> tap). Gain cells are shared with
+    // One tap object per adjusted app (key -> tap). Gain cells are shared with
     // the mixer IOProc, so slider moves apply live without rebuilding.
     // tapUID is the HAL-assigned UID read back from the tap object — this is
     // what goes into the aggregate, never the description UUID.
@@ -37,15 +42,17 @@ public final class TapEngine: AudioEngine {
         var tapUID: String
         var cell: GainCell
         var bundleID: String?
+        /// Process objects the tap was built from (to detect membership change).
+        var pids: [pid_t]
     }
-    private var appTaps: [pid_t: AppTap] = [:]
+    private var appTaps: [String: AppTap] = [:]
 
     // The single shared mixer: aggregate + IOProc over all current taps.
     private var mixerAggregate: AudioObjectID = kAudioObjectUnknown
     private var mixerProc: AudioDeviceIOProcID?
     private var mixerOutputUID: String?
-    /// PIDs in tap-list order (input buffer i <-> mixerOrder[i]).
-    private var mixerOrder: [pid_t] = []
+    /// App keys in tap-list order (input buffer i <-> mixerOrder[i]).
+    private var mixerOrder: [String] = []
     /// Realtime topology/signal stats from the running mixer (diagnostics).
     private let mixerStats = MixerStats()
     /// consecutive refreshes with tapPeak == 0 despite running taps (fail-safe).
@@ -54,6 +61,17 @@ public final class TapEngine: AudioEngine {
     public init() {}
 
     public func start() {
+        DiagLog.begin("TapEngine.start")
+        DiagLog.log("start: output=\(devicesMgr.deviceName(for: devicesMgr.defaultOutputDevice()) ?? "-") uid=\(devicesMgr.deviceUID(for: devicesMgr.defaultOutputDevice()) ?? "-")")
+        if !didEnsureProxy {
+            didEnsureProxy = true
+            if let err = proxyOutput.ensureSelected() {
+                tapError = err
+                DiagLog.log("proxy ensureSelected FAIL \(err)")
+            } else {
+                DiagLog.log("proxy ensureSelected ok installed=\(proxyOutput.isInstalled)")
+            }
+        }
         refresh()
         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.refresh() }
@@ -63,6 +81,7 @@ public final class TapEngine: AudioEngine {
     }
 
     public func stop() {
+        DiagLog.log("stop")
         timer?.invalidate()
         timer = nil
         teardownMixer()
@@ -70,17 +89,17 @@ public final class TapEngine: AudioEngine {
     }
 
     public func refresh() {
-        var rows = detector.soundingApps { _ in nil }
+        var rows = detector.soundingApps()
         for i in rows.indices {
-            let pid = rows[i].pid
+            let key = rows[i].key
             let bid = rows[i].bundleID
-            if let t = appTaps[pid] {
+            if let t = appTaps[key] {
                 rows[i].volume = t.cell.gain
                 rows[i].isMuted = t.cell.muted
             } else if let s = store.savedVolume(for: bid) {
                 rows[i].volume = s
             }
-            if appTaps[pid] == nil, let s = store.savedMute(for: bid) {
+            if appTaps[key] == nil, let s = store.savedMute(for: bid) {
                 rows[i].isMuted = s
             }
         }
@@ -93,32 +112,35 @@ public final class TapEngine: AudioEngine {
         if let mv = devicesMgr.masterVolume() { self.masterVolume = mv }
         reconcileTaps()
         watchdogMixer()
+        DiagLog.log("refresh master=\(String(format: "%.3f", masterVolume)) apps=[\(rows.map { "\($0.key):\($0.appName):pids\($0.pids):\(String(format: "%.2f", $0.volume))\($0.isMuted ? "M" : "")" }.joined(separator: ","))] taps=\(appTaps.count) agg=\(mixerAggregate) cb=\(mixerStats.callbacks) in=\(mixerStats.inBuffers) out=\(mixerStats.outBuffers) tapPeak=\(String(format: "%.4f", mixerStats.tapPeak)) outPeak=\(String(format: "%.4f", mixerStats.outPeak)) err=\(tapError ?? "-")")
         onChange?()
     }
 
     // MARK: - Controls
 
-    public func setVolume(_ volume: Float, for pid: pid_t) {
+    public func setVolume(_ volume: Float, for key: String) {
         let v = min(2.0, max(0.0, volume))
-        if appTaps[pid] == nil {
-            ensureAppTap(for: pid)
+        DiagLog.log("setVolume key=\(key) -> \(String(format: "%.3f", v)) hasTap=\(appTaps[key] != nil)")
+        if appTaps[key] == nil, let app = apps.first(where: { $0.key == key }) {
+            ensureAppTap(for: app)
         }
-        appTaps[pid]?.cell.gain = v
+        appTaps[key]?.cell.gain = v
         rebuildMixerIfNeeded()
-        if let i = apps.firstIndex(where: { $0.pid == pid }) {
+        if let i = apps.firstIndex(where: { $0.key == key }) {
             apps[i].volume = v
             store.saveVolume(v, for: apps[i].bundleID)
         }
         onChange?()
     }
 
-    public func setMuted(_ muted: Bool, for pid: pid_t) {
-        if appTaps[pid] == nil {
-            ensureAppTap(for: pid)
+    public func setMuted(_ muted: Bool, for key: String) {
+        DiagLog.log("setMuted key=\(key) -> \(muted) hasTap=\(appTaps[key] != nil)")
+        if appTaps[key] == nil, let app = apps.first(where: { $0.key == key }) {
+            ensureAppTap(for: app)
         }
-        appTaps[pid]?.cell.muted = muted
+        appTaps[key]?.cell.muted = muted
         rebuildMixerIfNeeded()
-        if let i = apps.firstIndex(where: { $0.pid == pid }) {
+        if let i = apps.firstIndex(where: { $0.key == key }) {
             apps[i].isMuted = muted
             store.saveMute(muted, for: apps[i].bundleID)
         }
@@ -127,7 +149,10 @@ public final class TapEngine: AudioEngine {
 
     public func setMasterVolume(_ volume: Float) {
         let v = min(1.0, max(0.0, volume))
-        if devicesMgr.setMasterVolume(v) { masterVolume = v }
+        masterVolume = v
+        if !devicesMgr.setMasterVolume(v), !proxyOutput.isInstalled {
+            tapError = "This output has no software volume control. Total volume needs the virtual audio device installed."
+        }
         onChange?()
     }
 
@@ -141,62 +166,72 @@ public final class TapEngine: AudioEngine {
 
     // MARK: - Tap lifecycle
 
-    /// Drops taps for dead processes, lazily creates taps for apps needing
-    /// non-default gain, then rebuilds the shared mixer if membership changed.
+    /// Drops taps for dead apps, lazily creates taps for apps needing non-default
+    /// gain (or whose process set changed), then rebuilds the shared mixer.
     private func reconcileTaps() {
         guard #available(macOS 14.2, *) else {
             tapError = TapError.unsupportedOS.description
             return
         }
-        let live = Set(apps.map { $0.pid })
-        // Teardown dead.
-        for pid in Array(appTaps.keys) where !live.contains(pid) {
-            teardownAppTap(pid: pid)
+        let live = Set(apps.map { $0.key })
+        // Teardown taps for apps that stopped sounding.
+        for key in Array(appTaps.keys) where !live.contains(key) {
+            teardownAppTap(key: key)
         }
-        // Lazily create taps only for apps that need non-default gain.
-        // (Keeps the recording indicator off when everything is at 100%.)
+
         var membershipChanged = false
-        for row in apps where appTaps[row.pid] == nil {
-            let needsTap = row.volume != 1.0 || row.isMuted
-            if needsTap {
-                ensureAppTap(for: row.pid)
+        for app in apps {
+            let needsTap = app.volume != 1.0 || app.isMuted
+            if appTaps[app.key] == nil {
+                if needsTap {
+                    ensureAppTap(for: app)
+                    membershipChanged = true
+                }
+            } else if appTaps[app.key]!.pids != app.pids {
+                // The app gained/lost an audio helper process: rebuild its tap.
+                teardownAppTap(key: app.key)
+                ensureAppTap(for: app)
                 membershipChanged = true
             }
         }
-        // Rebuild mixer if taps appeared/disappeared, output changed, or dead.
         rebuildMixerIfNeeded(extraChange: membershipChanged)
     }
 
-    /// Creates the per-app tap object (NOT an aggregate — just the tap).
-    private func ensureAppTap(for pid: pid_t) {
+    /// Creates the per-app tap object (NOT an aggregate — just the tap) covering
+    /// every HAL process the app is currently playing through.
+    private func ensureAppTap(for app: AppAudioInfo) {
         guard #available(macOS 14.2, *) else { return }
-        if appTaps[pid] != nil { return }
-        guard let procObj = detector.processObjectID(forPID: pid) else {
-            tapError = TapError.noProcessObject(pid).description
+        if appTaps[app.key] != nil { return }
+        let procObjs = detector.processObjectIDs(forPIDs: app.pids)
+        guard !procObjs.isEmpty else {
+            tapError = TapError.noProcessObject(app.pids.first ?? 0).description
+            DiagLog.log("ensureTap key=\(app.key) FAIL noProcessObject pids=\(app.pids)")
             return
         }
-        let row = apps.first(where: { $0.pid == pid })
-        let cell = GainCell(gain: row?.volume ?? 1.0, muted: row?.isMuted ?? false)
+        let cell = GainCell(gain: app.volume, muted: app.isMuted)
         do {
-            let (tapID, tapUID) = try TapFactory.makeTap(forProcess: procObj, name: row?.appName ?? "pid \(pid)")
-            appTaps[pid] = AppTap(tapID: tapID, tapUID: tapUID, cell: cell, bundleID: row?.bundleID)
+            let (tapID, tapUID) = try TapFactory.makeTap(forProcesses: procObjs, name: app.appName)
+            appTaps[app.key] = AppTap(tapID: tapID, tapUID: tapUID, cell: cell, bundleID: app.bundleID, pids: app.pids)
             tapError = nil
+            DiagLog.log("ensureTap key=\(app.key) name=\(app.appName) OK tapID=\(tapID) procs=\(procObjs.count)")
         } catch let e as TapError {
             tapError = e.description
+            DiagLog.log("ensureTap key=\(app.key) FAIL \(e.description)")
         } catch {
             tapError = error.localizedDescription
+            DiagLog.log("ensureTap key=\(app.key) FAIL \(error.localizedDescription)")
         }
     }
 
-    private func teardownAppTap(pid: pid_t) {
-        guard let t = appTaps.removeValue(forKey: pid) else { return }
+    private func teardownAppTap(key: String) {
+        guard let t = appTaps.removeValue(forKey: key) else { return }
         if #available(macOS 14.2, *) {
             TapFactory.destroyTap(t.tapID)
         }
     }
 
     private func teardownAllAppTaps() {
-        for pid in Array(appTaps.keys) { teardownAppTap(pid: pid) }
+        for key in Array(appTaps.keys) { teardownAppTap(key: key) }
     }
 
     // MARK: - Shared mixer
@@ -223,17 +258,23 @@ public final class TapEngine: AudioEngine {
         let order = appTaps.keys.sorted()
         guard !order.isEmpty else {
             // Nothing adjusted: no taps, no mixer, no recording indicator.
+            // Remember the output so the 1s refresh does not rebuild every tick.
             mixerOrder = []
-            mixerOutputUID = nil
+            mixerOutputUID = devicesMgr.deviceUID(for: devicesMgr.defaultOutputDevice())
+            DiagLog.log("rebuildMixer: no taps -> teardown")
             return
         }
         guard let outputUID = devicesMgr.deviceUID(for: devicesMgr.defaultOutputDevice()) else {
             tapError = TapError.noOutputUID.description
+            DiagLog.log("rebuildMixer FAIL noOutputUID")
             return
         }
         let uids = order.compactMap { appTaps[$0]?.tapUID }
         let cells = order.compactMap { appTaps[$0]?.cell }
-        guard uids.count == order.count, cells.count == order.count else { return }
+        guard uids.count == order.count, cells.count == order.count else {
+            DiagLog.log("rebuildMixer FAIL uid/cell mismatch order=\(order.count) uids=\(uids.count) cells=\(cells.count)")
+            return
+        }
         do {
             mixerStats.callbacks = 0
             mixerStats.inBuffers = -1
@@ -253,10 +294,13 @@ public final class TapEngine: AudioEngine {
             mixerOrder = order
             mixerOutputUID = outputUID
             tapError = nil
+            DiagLog.log("rebuildMixer OK order=\(order) agg=\(aggID) out=\(outputUID)")
         } catch let e as TapError {
             tapError = e.description
+            DiagLog.log("rebuildMixer FAIL \(e.description)")
         } catch {
             tapError = error.localizedDescription
+            DiagLog.log("rebuildMixer FAIL \(error.localizedDescription)")
         }
     }
 
@@ -285,8 +329,8 @@ public final class TapEngine: AudioEngine {
         }
         guard mixerStats.callbacks > 30 else { return } // let IO settle
         // Only judge while some tapped app is expected to make sound.
-        let livePids = Set(apps.map { $0.pid })
-        let anyLive = mixerOrder.contains { livePids.contains($0) }
+        let liveKeys = Set(apps.map { $0.key })
+        let anyLive = mixerOrder.contains { liveKeys.contains($0) }
         guard anyLive else { return }
         let tappedMuted = mixerOrder.allSatisfy { appTaps[$0]?.cell.muted == true }
         guard !tappedMuted else {
@@ -301,6 +345,7 @@ public final class TapEngine: AudioEngine {
         }
         if silentMixerTicks == 3 {
             tapError = "Mixer got no tap audio (in=\(mixerStats.inBuffers) bufs, out=\(mixerStats.outBuffers) bufs) — taps released so apps play normally."
+            DiagLog.log("watchdog WARN silent ticks=3 in=\(mixerStats.inBuffers) out=\(mixerStats.outBuffers) tapPeak=\(mixerStats.tapPeak) outPeak=\(mixerStats.outPeak) order=\(mixerOrder)")
         }
         if silentMixerTicks >= 5 {
             // Fail OPEN: destroy taps + mixer, clear persisted non-default
@@ -311,6 +356,7 @@ public final class TapEngine: AudioEngine {
             mixerOutputUID = nil
             silentMixerTicks = 0
             tapError = "Tap audio path silent — released all taps so sound plays normally. Sliders will re-tap on next adjust."
+            DiagLog.log("watchdog FAIL-OPEN released all taps")
         }
     }
 }

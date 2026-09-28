@@ -8,13 +8,20 @@ public protocol AudioEngine: AnyObject {
     var devices: [AudioDeviceInfo] { get }
     var masterVolume: Float { get }
     var tapError: String? { get }
+    /// True when the optional virtual output (Proxy Audio Device) is installed.
+    var audioSupportInstalled: Bool { get }
     var onChange: (() -> Void)? { get set }
 
     func refresh()
-    func setVolume(_ volume: Float, for pid: pid_t)
-    func setMuted(_ muted: Bool, for pid: pid_t)
+    func setVolume(_ volume: Float, for key: String)
+    func setMuted(_ muted: Bool, for key: String)
     func setMasterVolume(_ volume: Float)
     func selectOutputDevice(_ device: AudioDeviceInfo)
     func start()
     func stop()
+}
+
+public extension AudioEngine {
+    /// Engines without a virtual output report audio support as available.
+    var audioSupportInstalled: Bool { true }
 }

@@ -16,7 +16,7 @@ struct AppRowView: View {
                     .lineLimit(1)
                 Slider(value: Binding(
                     get: { app.isMuted ? 0 : app.volume },
-                    set: { engine.setVolume($0, for: app.pid) }
+                    set: { engine.setVolume($0, for: app.key) }
                 ), in: 0...2)
                 .disabled(app.isMuted)
             }
@@ -25,7 +25,7 @@ struct AppRowView: View {
                 .frame(width: 44, alignment: .trailing)
                 .foregroundStyle(app.volume > 1.0 ? .orange : .primary)
             Button {
-                engine.setMuted(!app.isMuted, for: app.pid)
+                engine.setMuted(!app.isMuted, for: app.key)
             } label: {
                 Image(systemName: app.isMuted ? "speaker.slash.fill" : "speaker.fill")
             }
@@ -40,7 +40,7 @@ struct AppRowView: View {
            let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bid) {
             Image(nsImage: NSWorkspace.shared.icon(forFile: url.path))
                 .resizable()
-        } else if let running = NSRunningApplication(processIdentifier: app.pid) {
+        } else if let pid = app.pids.first, let running = NSRunningApplication(processIdentifier: pid) {
             Image(nsImage: running.icon ?? NSImage())
                 .resizable()
         } else {

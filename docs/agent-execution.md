@@ -4,7 +4,7 @@
 
 **Use the minimum process that keeps expected repair cost acceptably low. Planning is valuable when it reduces uncertainty, coordination cost, or likely rework—not as ceremony.**
 
-The repository has two independent macOS apps. Follow root and applicable scoped instructions, then load only task-relevant docs, source, and tests.
+The repository has one macOS app, Soundbar. Follow root and applicable scoped instructions, then load only task-relevant docs, source, and tests.
 
 ## Core loop
 
@@ -54,7 +54,7 @@ Delegation is optional. Parallelize independent discovery, investigation, and re
 
 ## Validation and evidence
 
-Use the supported Swift toolchain and commands from the package manifests, root Makefile, project READMEs, and CI workflow. At the repository root, `make build && make test` is the aggregate build/test gate; CI currently performs build and test per project on macOS. A passing compile/test does not prove audio hardware, OS permission, HID, signing, UI appearance, or deployment behavior.
+Use the supported Swift toolchain and commands from the package manifest, root Makefile, and project README. At the repository root, `make build && make test` is the build/test gate for the single Soundbar package; no CI workflow file is present in this checkout. A passing compile/test does not prove audio hardware, OS permission, HID, signing, UI appearance, or deployment behavior.
 
 Select checks for the changed surface:
 
