@@ -10,4 +10,4 @@ Run `make build`, `make test`, or `make apps` from this directory. Soundbar is a
 
 The former Sound Scroller app has been merged into Soundbar; keyboard/HID input and the virtual-output total-volume stage now live in the one app.
 
-The repository is hosted at [Tsohnle95/Mac-Soundbar-Media-Scroller](https://github.com/Tsohnle95/Mac-Soundbar-Media-Scroller). GitHub normalizes the requested title into a URL-safe repository name.
+The project now lives in the [monorepo](https://github.com/Tsohnle95/monorepo/tree/main/soundbar); this folder carries the full repository history.
