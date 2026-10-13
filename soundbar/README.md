@@ -8,7 +8,7 @@ for the current output plus **per-app sliders** and mute.
 1. Open **Finder > Applications > Soundbar** (double-click). A speaker icon appears in the top menu bar.
 2. First launch: right-click > Open (ad-hoc signature), then allow **System Audio** when prompted:
    System Settings > Privacy & Security > Screen & System Audio Recording > Soundbar on, then relaunch.
-3. Click the speaker icon anytime to adjust total volume and per-app sliders.
+3. Click the speaker icon anytime to pick the output device, adjust total volume, and set per-app sliders.
 4. Launch at login: System Settings > General > Login Items > + > Soundbar.
 
 Rebuild the app after code changes: `./scripts/build-app.sh`, then `cp -R Soundbar.app /Applications/`.
@@ -28,6 +28,11 @@ interfaces do not. Soundbar ships the Proxy Audio Device HAL driver for those:
 once installed it appears as `Soundbar (<target>)`, forwards to the physical
 device (the Scarlett Solo USB when present), and gives the whole system a real
 total-volume stage that the slider, the volume keys, and the macOS HUD all share.
+
+Output selection is manual: the app never changes the default output on its own,
+so switching to another device in the popover (or in macOS) sticks. Choose
+`Soundbar (<target>)` from the popover's output menu when you want the volume
+keys and wheel to control that physical device.
 
 Installing the driver is a separate administrator step; the app embeds a copy but
 has no in-app install button. The installer reads the driver bundle from a
@@ -59,7 +64,9 @@ Volume keys are captured, and the Corsair K95 wheel (vendor `0x1b1c`, product
 `0x1b2d`) is read via CoreHID on macOS 15+ or an IOKit HID fallback. When the
 output has a settable system volume, the native key is replayed so macOS keeps
 drawing its volume HUD; HID-only wheel steps are coalesced and posted as system
-volume keys.
+volume keys. An output with no settable volume (for example the Scarlett Solo USB
+selected directly) has nothing for the keys to change; choose the
+`Soundbar (<target>)` output for volume control on that device.
 
 Media keys need **Input Monitoring**, and the permission prompt also asks for
 **Accessibility**. Click **Allow keyboard volume control** in the popover, or grant

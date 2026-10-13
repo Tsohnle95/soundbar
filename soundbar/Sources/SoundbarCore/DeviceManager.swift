@@ -69,7 +69,13 @@ public final class DeviceManager: Sendable {
             guard hasOutputStreams(id),
                   let name = deviceName(for: id),
                   let uid = deviceUID(for: id) else { return nil }
-            return AudioDeviceInfo(id: id, name: name, uid: uid, isDefault: id == def)
+            return AudioDeviceInfo(
+                id: id,
+                name: name,
+                uid: uid,
+                isDefault: id == def,
+                hasSettableVolume: hasSettableVolume(id)
+            )
         }
     }
 
@@ -155,6 +161,12 @@ public final class DeviceManager: Sendable {
     public func defaultOutputHasSettableVolume() -> Bool {
         let device = defaultOutputDevice()
         guard device != kAudioObjectUnknown else { return false }
+        return hasSettableVolume(device)
+    }
+
+    /// True when the device exposes settable output volume on both channels 1
+    /// and 2 (the shape the volume keys and `setMasterVolume` rely on).
+    private func hasSettableVolume(_ device: AudioObjectID) -> Bool {
         for element: UInt32 in [1, 2] {
             var addr = AudioObjectPropertyAddress(
                 mSelector: kAudioDevicePropertyVolumeScalar,
@@ -169,9 +181,18 @@ public final class DeviceManager: Sendable {
         return true
     }
 
+    /// Selects the default output device and the system-sound output device so
+    /// app audio and system sounds follow the same pick. Setting the
+    /// system-output slot is best effort.
     public func setDefaultOutputDevice(_ device: AudioObjectID) -> Bool {
+        guard setDefault(device, selector: kAudioHardwarePropertyDefaultOutputDevice) else { return false }
+        _ = setDefault(device, selector: kAudioHardwarePropertyDefaultSystemOutputDevice)
+        return true
+    }
+
+    private func setDefault(_ device: AudioObjectID, selector: AudioObjectPropertySelector) -> Bool {
         var addr = AudioObjectPropertyAddress(
-            mSelector: kAudioHardwarePropertyDefaultOutputDevice,
+            mSelector: selector,
             mScope: kAudioObjectPropertyScopeGlobal,
             mElement: kAudioObjectPropertyElementMain
         )

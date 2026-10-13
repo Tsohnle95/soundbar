@@ -45,11 +45,20 @@ public struct AudioDeviceInfo: Identifiable, Hashable, Sendable {
     public var name: String
     public var uid: String
     public var isDefault: Bool
+    /// Whether the device has a settable system volume (volume keys/HUD work).
+    public var hasSettableVolume: Bool
 
-    public init(id: AudioObjectID, name: String, uid: String, isDefault: Bool = false) {
+    public init(
+        id: AudioObjectID,
+        name: String,
+        uid: String,
+        isDefault: Bool = false,
+        hasSettableVolume: Bool = true
+    ) {
         self.id = id
         self.name = name
         self.uid = uid
         self.isDefault = isDefault
+        self.hasSettableVolume = hasSettableVolume
     }
 }

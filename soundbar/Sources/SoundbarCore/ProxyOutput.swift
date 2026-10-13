@@ -28,26 +28,36 @@ public final class ProxyOutput: @unchecked Sendable {
         defaults.string(forKey: Self.targetNameKey)
     }
 
-    /// Ensures the virtual output exists, is configured once, and is selected as
-    /// the default output + system output. Returns a user-facing error, if any.
+    /// Configures the virtual output once (forwarding target + name) without
+    /// touching the system default output. Safe to call when the driver is not
+    /// installed; returns a user-facing error if configuration fails.
+    @discardableResult
+    public func ensureConfigured() -> String? {
+        guard let proxyID = device(withUID: Self.deviceUID) else {
+            return nil // Driver not installed: total volume uses the real device.
+        }
+        guard !defaults.bool(forKey: Self.configuredKey) else { return nil }
+        guard let target = preferredTarget(excluding: proxyID),
+              let targetUID = deviceString(target.id, selector: kAudioDevicePropertyDeviceUID) else {
+            return "Could not find an output device for the virtual output to forward to."
+        }
+        guard configureProxy(boxID: box(withUID: Self.boxUID), targetUID: targetUID, targetName: target.name) else {
+            return "Could not route the virtual output to \(target.name)."
+        }
+        defaults.set(true, forKey: Self.configuredKey)
+        defaults.set(target.name, forKey: Self.targetNameKey)
+        return nil
+    }
+
+    /// Configures and selects the virtual output as the default output + system
+    /// output. Called only when the user explicitly chooses it; the app never
+    /// changes the default output on its own.
     @discardableResult
     public func ensureSelected() -> String? {
         guard let proxyID = device(withUID: Self.deviceUID) else {
             return nil // Driver not installed: total volume uses the real device.
         }
-
-        if !defaults.bool(forKey: Self.configuredKey) {
-            guard let target = preferredTarget(excluding: proxyID),
-                  let targetUID = deviceString(target.id, selector: kAudioDevicePropertyDeviceUID) else {
-                return "Could not find an output device for the virtual output to forward to."
-            }
-            guard configureProxy(boxID: box(withUID: Self.boxUID), targetUID: targetUID, targetName: target.name) else {
-                return "Could not route the virtual output to \(target.name)."
-            }
-            defaults.set(true, forKey: Self.configuredKey)
-            defaults.set(target.name, forKey: Self.targetNameKey)
-        }
-
+        if let err = ensureConfigured() { return err }
         guard makeDefaultOutput(proxyID) else {
             return "Could not select the virtual output as the system default."
         }

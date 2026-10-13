@@ -1,6 +1,7 @@
 import SwiftUI
 import SoundbarCore
 import AppKit
+import CoreAudio
 
 struct MixerView: View {
     @ObservedObject var holder: EngineHolder
@@ -43,9 +44,7 @@ struct MixerView: View {
                     .buttonStyle(.link)
                     .font(.caption)
             }
-            Text(outputName)
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            outputPicker
             // Total volume (system output). Also driven by the volume keys.
             HStack {
                 Button {
@@ -68,8 +67,25 @@ struct MixerView: View {
         }
     }
 
-    private var outputName: String {
-        engine.devices.first(where: { $0.isDefault })?.name ?? "No output"
+    /// Manual output picker. The app never changes the default output on its
+    /// own; picking the Soundbar virtual output selects the volume-controlled
+    /// stage, any other device routes straight to it.
+    private var outputPicker: some View {
+        Picker("Output", selection: Binding(
+            get: { engine.devices.first(where: { $0.isDefault })?.id ?? kAudioObjectUnknown },
+            set: { id in
+                if let device = engine.devices.first(where: { $0.id == id }) {
+                    engine.selectOutputDevice(device)
+                }
+            }
+        )) {
+            ForEach(engine.devices) { device in
+                Text(device.name).tag(device.id)
+            }
+        }
+        .pickerStyle(.menu)
+        .labelsHidden()
+        .font(.caption)
     }
 
     private var footer: some View {
@@ -84,6 +100,13 @@ struct MixerView: View {
             }
             if !engine.audioSupportInstalled {
                 Text("Total volume on this output needs the bundled audio support. See the README's install step.")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if let current = engine.devices.first(where: { $0.isDefault }),
+                      !current.hasSettableVolume,
+                      let proxy = engine.devices.first(where: { $0.uid == ProxyOutput.deviceUID }) {
+                Text("\(current.name) has no system volume. Choose \(proxy.name) above for volume keys and the wheel.")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

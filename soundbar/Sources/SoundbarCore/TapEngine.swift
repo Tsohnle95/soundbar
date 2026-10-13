@@ -31,7 +31,7 @@ public final class TapEngine: AudioEngine {
     private let proxyOutput = ProxyOutput()
     private let store = PersistenceStore()
     private var timer: Timer?
-    private var didEnsureProxy = false
+    private var didConfigureProxy = false
 
     // One tap object per adjusted app (key -> tap). Gain cells are shared with
     // the mixer IOProc, so slider moves apply live without rebuilding.
@@ -63,13 +63,13 @@ public final class TapEngine: AudioEngine {
     public func start() {
         DiagLog.begin("TapEngine.start")
         DiagLog.log("start: output=\(devicesMgr.deviceName(for: devicesMgr.defaultOutputDevice()) ?? "-") uid=\(devicesMgr.deviceUID(for: devicesMgr.defaultOutputDevice()) ?? "-")")
-        if !didEnsureProxy {
-            didEnsureProxy = true
-            if let err = proxyOutput.ensureSelected() {
+        if !didConfigureProxy {
+            didConfigureProxy = true
+            if let err = proxyOutput.ensureConfigured() {
                 tapError = err
-                DiagLog.log("proxy ensureSelected FAIL \(err)")
+                DiagLog.log("proxy ensureConfigured FAIL \(err)")
             } else {
-                DiagLog.log("proxy ensureSelected ok installed=\(proxyOutput.isInstalled)")
+                DiagLog.log("proxy ensureConfigured ok installed=\(proxyOutput.isInstalled)")
             }
         }
         refresh()
@@ -108,7 +108,6 @@ public final class TapEngine: AudioEngine {
             rows.removeAll { $0.bundleID.map { hidden.contains($0) } ?? false }
         }
         self.apps = rows
-        ensureTotalVolumeStage()
         self.devices = devicesMgr.outputDevices()
         if let mv = devicesMgr.masterVolume() { self.masterVolume = mv }
         reconcileTaps()
@@ -157,29 +156,22 @@ public final class TapEngine: AudioEngine {
         onChange?()
     }
 
-    /// Keeps the virtual output as the total-volume stage while the app runs.
-    ///
-    /// `start()` selects the proxy once, but the default output can drift away
-    /// from it (reboot, driver reload, the driver appearing after launch, or a
-    /// manual switch). On outputs with no settable system volume, like many USB
-    /// interfaces, that leaves the volume keys and HID wheel drawing the macOS
-    /// HUD while nothing changes. Re-select the proxy whenever the current
-    /// default cannot actually be volume-controlled; outputs that have their
-    /// own settable volume are left alone.
-    private func ensureTotalVolumeStage() {
-        guard proxyOutput.isInstalled else { return }
-        let current = devicesMgr.defaultOutputDevice()
-        guard devicesMgr.deviceUID(for: current) != ProxyOutput.deviceUID else { return }
-        guard !devicesMgr.defaultOutputHasSettableVolume() else { return }
-        if let err = proxyOutput.ensureSelected() {
-            DiagLog.log("ensureTotalVolumeStage FAIL \(err)")
-        } else {
-            DiagLog.log("ensureTotalVolumeStage re-selected proxy output")
-        }
-    }
-
+    /// Switches the system output to the user's explicit choice. Never called
+    /// automatically: the app does not re-route audio on its own, so picking
+    /// the physical interface directly sticks.
     public func selectOutputDevice(_ device: AudioDeviceInfo) {
-        if devicesMgr.setDefaultOutputDevice(device.id) {
+        if device.uid == ProxyOutput.deviceUID {
+            // The virtual output needs its forwarding target configured before
+            // it can carry audio, and it must occupy both default slots.
+            if let err = proxyOutput.ensureSelected() {
+                tapError = err
+                DiagLog.log("selectOutputDevice proxy FAIL \(err)")
+            } else {
+                DiagLog.log("selectOutputDevice proxy ok")
+                rebuildMixer(force: true)
+                refresh()
+            }
+        } else if devicesMgr.setDefaultOutputDevice(device.id) {
             // Output changed -> mixer aggregate references the old UID. Rebuild.
             rebuildMixer(force: true)
             refresh()
