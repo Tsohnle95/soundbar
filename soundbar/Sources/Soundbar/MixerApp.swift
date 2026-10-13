@@ -24,6 +24,7 @@ final class EngineHolder: ObservableObject {
 
     init() {
         let mode = ProcessInfo.processInfo.environment["SOUNDBAR_ENGINE"]?.lowercased() ?? "tap"
+        let engine: any AudioEngine
         switch mode {
         case "mock":
             engine = MockEngine()
@@ -32,9 +33,12 @@ final class EngineHolder: ObservableObject {
         default:
             engine = TapEngine()
         }
+        self.engine = engine
+        // Start the engine first so the virtual output is selected before the
+        // keyboard layer derives its native-vs-software volume mode.
+        engine.start()
         keyboard = KeyboardController(engine: engine)
         engine.onChange = { [weak self] in self?.objectWillChange.send() }
-        engine.start()
     }
     deinit {
         // Engine stop needs MainActor; best-effort (app is terminating anyway).

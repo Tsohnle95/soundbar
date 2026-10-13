@@ -108,6 +108,7 @@ public final class TapEngine: AudioEngine {
             rows.removeAll { $0.bundleID.map { hidden.contains($0) } ?? false }
         }
         self.apps = rows
+        ensureTotalVolumeStage()
         self.devices = devicesMgr.outputDevices()
         if let mv = devicesMgr.masterVolume() { self.masterVolume = mv }
         reconcileTaps()
@@ -154,6 +155,27 @@ public final class TapEngine: AudioEngine {
             tapError = "This output has no software volume control. Total volume needs the virtual audio device installed."
         }
         onChange?()
+    }
+
+    /// Keeps the virtual output as the total-volume stage while the app runs.
+    ///
+    /// `start()` selects the proxy once, but the default output can drift away
+    /// from it (reboot, driver reload, the driver appearing after launch, or a
+    /// manual switch). On outputs with no settable system volume, like many USB
+    /// interfaces, that leaves the volume keys and HID wheel drawing the macOS
+    /// HUD while nothing changes. Re-select the proxy whenever the current
+    /// default cannot actually be volume-controlled; outputs that have their
+    /// own settable volume are left alone.
+    private func ensureTotalVolumeStage() {
+        guard proxyOutput.isInstalled else { return }
+        let current = devicesMgr.defaultOutputDevice()
+        guard devicesMgr.deviceUID(for: current) != ProxyOutput.deviceUID else { return }
+        guard !devicesMgr.defaultOutputHasSettableVolume() else { return }
+        if let err = proxyOutput.ensureSelected() {
+            DiagLog.log("ensureTotalVolumeStage FAIL \(err)")
+        } else {
+            DiagLog.log("ensureTotalVolumeStage re-selected proxy output")
+        }
     }
 
     public func selectOutputDevice(_ device: AudioDeviceInfo) {
