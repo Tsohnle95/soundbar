@@ -11,11 +11,19 @@ public final class MixerStats: @unchecked Sendable {
     nonisolated(unsafe) public var outBuffers: Int = -1
     nonisolated(unsafe) public var inChannels: Int = -1
     nonisolated(unsafe) public var outChannels: Int = -1
-    /// Peak |sample| seen in tap input (frozen after 200 callbacks).
+    /// Peak |sample| seen in tap input since the last refresh reset.
     nonisolated(unsafe) public var tapPeak: Float = 0
-    /// Peak |sample| written to output (frozen after 200 callbacks).
+    /// Peak |sample| written to output since the last refresh reset.
     nonisolated(unsafe) public var outPeak: Float = 0
     public init() {}
+
+    /// Starts a new watchdog measurement window. Peak tracking must stay live so
+    /// the watchdog can tell "the app is silent" from "the tap has signal but
+    /// the mixer writes nothing".
+    public func resetPeaks() {
+        tapPeak = 0
+        outPeak = 0
+    }
 }
 
 /// Realtime-safe gain cell. Single Float load/store is atomic on arm64.
@@ -168,7 +176,9 @@ public enum TapFactory {
                     st.outChannels = outABL.first.map { Int($0.mNumberChannels) } ?? -2
                 }
             }
-            let recordStats = stats != nil && (stats!.callbacks <= 200)
+            // Peaks stay live for the watchdog; the callback/buffer topology
+            // snapshot is the only part that settles after 200 callbacks.
+            let recordStats = stats != nil
             // Taps are the trailing input buffers (any hardware input streams
             // from the sub-device come first). Map tap i -> buffer offset+i.
             let tapCount = captured.count
@@ -237,17 +247,21 @@ public enum TapFactory {
                 let total = bytes / MemoryLayout<Float>.size
                 guard total > 0 else { continue }
                 let dp = d.assumingMemoryBound(to: Float.self)
-                var peak: Float = 0
-                let track = recordStats
                 for n in 0..<total {
                     let v = dp[n]
                     if v > 1.0 { dp[n] = 1.0 } else if v < -1.0 { dp[n] = -1.0 }
-                    if track {
+                }
+                if recordStats, let st = stats {
+                    // Probe the same leading samples as the input peak so a
+                    // non-zero tap probe always has a matching output probe.
+                    let probe = min(total, 64)
+                    var peak: Float = 0
+                    for n in 0..<probe {
                         let a = dp[n] >= 0 ? dp[n] : -dp[n]
                         if a > peak { peak = a }
                     }
+                    if peak > st.outPeak { st.outPeak = peak }
                 }
-                if track, let st = stats, peak > st.outPeak { st.outPeak = peak }
                 outABL[o] = dst
             }
         }

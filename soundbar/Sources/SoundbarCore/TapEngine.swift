@@ -113,6 +113,9 @@ public final class TapEngine: AudioEngine {
         reconcileTaps()
         watchdogMixer()
         DiagLog.log("refresh master=\(String(format: "%.3f", masterVolume)) apps=[\(rows.map { "\($0.key):\($0.appName):pids\($0.pids):\(String(format: "%.2f", $0.volume))\($0.isMuted ? "M" : "")" }.joined(separator: ","))] taps=\(appTaps.count) agg=\(mixerAggregate) cb=\(mixerStats.callbacks) in=\(mixerStats.inBuffers) out=\(mixerStats.outBuffers) tapPeak=\(String(format: "%.4f", mixerStats.tapPeak)) outPeak=\(String(format: "%.4f", mixerStats.outPeak)) err=\(tapError ?? "-")")
+        // Peaks cover the second that just elapsed; start a fresh window so the
+        // watchdog can never act on stale signal from an earlier second.
+        mixerStats.resetPeaks()
         onChange?()
     }
 
@@ -332,34 +335,27 @@ public final class TapEngine: AudioEngine {
         silentMixerTicks = 0
     }
 
-    /// Fail-safe watchdog: if the mixer IOProc is running but reports zero tap
-    /// input signal for several seconds, the aggregate linkage is broken (tap
-    /// UIDs didn't resolve). Tear everything down so tapped apps un-mute and
-    /// play normally instead of being trapped in silence. Runs on the 1s timer.
+    /// Fail-safe watchdog: taps use `mutedWhenTapped`, so a broken aggregate
+    /// linkage would leave an adjusted app silent. Silence alone is NOT evidence
+    /// of failure: a muted tap, a zero-gain slider, or an app that is simply not
+    /// playing all legitimately produce no signal, and releasing the tap would
+    /// make that app audible again. Fail open only when an audible tap is
+    /// producing input signal while the mixer writes no output at all.
+    /// Runs on the 1s timer.
     private func watchdogMixer() {
         guard mixerAggregate != kAudioObjectUnknown, mixerProc != nil else {
             silentMixerTicks = 0
             return
         }
         guard mixerStats.callbacks > 30 else { return } // let IO settle
-        // Only judge while some tapped app is expected to make sound.
-        let liveKeys = Set(apps.map { $0.key })
-        let anyLive = mixerOrder.contains { liveKeys.contains($0) }
-        guard anyLive else { return }
-        let tappedMuted = mixerOrder.allSatisfy { appTaps[$0]?.cell.muted == true }
-        guard !tappedMuted else {
+        guard mixerStats.tapPeak > 0, mixerStats.outPeak <= 0 else {
             silentMixerTicks = 0
             return
         }
-        if mixerStats.tapPeak <= 0 {
-            silentMixerTicks += 1
-        } else {
-            silentMixerTicks = 0
-            return
-        }
+        silentMixerTicks += 1
         if silentMixerTicks == 3 {
-            tapError = "Mixer got no tap audio (in=\(mixerStats.inBuffers) bufs, out=\(mixerStats.outBuffers) bufs) — taps released so apps play normally."
-            DiagLog.log("watchdog WARN silent ticks=3 in=\(mixerStats.inBuffers) out=\(mixerStats.outBuffers) tapPeak=\(mixerStats.tapPeak) outPeak=\(mixerStats.outPeak) order=\(mixerOrder)")
+            tapError = "Mixer received tap audio but wrote no output (in=\(mixerStats.inBuffers) bufs, out=\(mixerStats.outBuffers) bufs) — taps released so apps play normally."
+            DiagLog.log("watchdog WARN signal but no output ticks=3 in=\(mixerStats.inBuffers) out=\(mixerStats.outBuffers) tapPeak=\(mixerStats.tapPeak) outPeak=\(mixerStats.outPeak) order=\(mixerOrder)")
         }
         if silentMixerTicks >= 5 {
             // Fail OPEN: destroy taps + mixer, clear persisted non-default
