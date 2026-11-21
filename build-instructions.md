@@ -42,6 +42,7 @@ checkout; copying it to `/Applications` is a separate step.
 | HAL driver | `soundbar/.build/audio-driver/ProxyAudioDevice.driver` | Universal arm64 + x86_64; optional virtual output |
 | Bundled driver | `soundbar/Soundbar.app/Contents/Resources/Drivers/ProxyAudioDevice.driver` | Copied into the app by the packaging script |
 | Bundled installer | `soundbar/Soundbar.app/Contents/Resources/install-audio-driver.sh` | Admin installer for the driver |
+| App icon source | `soundbar/Resources/AppIcon.svg` | Vector source; `AppIcon.icns` is generated from it |
 
 The app bundle is self-contained: the executable needs only macOS system
 frameworks, and the optional driver installer is embedded under
@@ -116,10 +117,10 @@ This runs `soundbar/scripts/build-app.sh`, which does the following:
 2. Builds the Proxy Audio Device HAL driver with `clang++` (no Xcode needed)
    into `soundbar/.build/audio-driver/ProxyAudioDevice.driver`.
 3. Replaces `soundbar/Soundbar.app` and copies in the executable, the driver,
-   and `install-audio-driver.sh`.
-4. Writes the app's `Info.plist` inline: bundle ID `com.soundbar.app`, menu-bar
-   only (`LSUIElement`), high-resolution display support, the System Audio usage
-   description, and minimum macOS 14.2.
+   `install-audio-driver.sh`, and `Resources/AppIcon.icns`.
+4. Writes the app's `Info.plist` inline: bundle ID `com.soundbar.app`, icon file
+   `AppIcon`, menu-bar only (`LSUIElement`), high-resolution display support, the
+   System Audio usage description, and minimum macOS 14.2.
 5. Ad-hoc signs the app with `Resources/Soundbar.entitlements`.
 
 From the package directory, the equivalent is:

@@ -25,6 +25,7 @@ chmod +x Soundbar.app/Contents/MacOS/Soundbar
 ditto "$DRIVER" Soundbar.app/Contents/Resources/Drivers/ProxyAudioDevice.driver
 cp scripts/install-audio-driver.sh Soundbar.app/Contents/Resources/install-audio-driver.sh
 chmod +x Soundbar.app/Contents/Resources/install-audio-driver.sh
+cp Resources/AppIcon.icns Soundbar.app/Contents/Resources/AppIcon.icns
 printf 'APPL????' > Soundbar.app/Contents/PkgInfo
 
 # Bundle metadata. This MUST live inside the .app: LSUIElement keeps it as a
@@ -49,6 +50,8 @@ cat > Soundbar.app/Contents/Info.plist <<'PLIST'
     <string>Soundbar</string>
     <key>CFBundleDisplayName</key>
     <string>Soundbar</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
