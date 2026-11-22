@@ -1,5 +1,6 @@
 import SwiftUI
 import SoundbarCore
+import AppKit
 
 @main
 struct SoundbarApp: App {
@@ -9,6 +10,10 @@ struct SoundbarApp: App {
         MenuBarExtra("Soundbar", systemImage: "speaker.wave.2.fill") {
             MixerView(holder: engineHolder, keyboard: engineHolder.keyboard)
                 .frame(width: 340)
+                // macOS 26+ gives MenuBarExtra windows a transparent glass
+                // backdrop. Without an explicit background, a bright wallpaper
+                // shows through and makes the controls hard to read.
+                .background(Color(nsColor: .windowBackgroundColor))
         }
         .menuBarExtraStyle(.window)
     }
