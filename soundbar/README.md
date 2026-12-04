@@ -13,7 +13,7 @@ for the current output plus **per-app sliders** and mute.
 
 Rebuild the app after code changes: `./scripts/build-app.sh`, then `cp -R Soundbar.app /Applications/`.
 
-- `MenuBarExtra` popover: total volume, per-app sliders 0-200%, mute
+- Menu-bar popover: total volume, per-app sliders 0-200%, mute
 - Live detection via `kAudioHardwarePropertyProcessObjectList` + `IsRunningOutput`
 - One row per app: every output process of the same app (browser/Electron helpers included) is grouped by app identity (bundle ID, or a per-process fallback)
 - Real gain via `AudioHardwareCreateProcessTap` (`CATapMutedWhenTapped`, `stereoMixdownOfProcesses`) + one shared private aggregate + realtime `IOProc`

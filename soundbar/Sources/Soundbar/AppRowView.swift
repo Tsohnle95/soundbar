@@ -20,10 +20,13 @@ struct AppRowView: View {
                 ), in: 0...2)
                 .disabled(app.isMuted)
             }
-            Text("\(Int((app.volume * 100).rounded()))%")
+            // Only tint the percentage when it actually shows a boost. Stored
+            // volumes drift a hair above unity (e.g. 1.0026), which used to tint
+            // a plain "100%" orange.
+            Text("\(percent)%")
                 .font(.caption.monospacedDigit())
                 .frame(width: 44, alignment: .trailing)
-                .foregroundStyle(app.volume > 1.0 ? .orange : .primary)
+                .foregroundStyle(percent > 100 ? .orange : .primary)
             Button {
                 engine.setMuted(!app.isMuted, for: app.key)
             } label: {
@@ -33,6 +36,8 @@ struct AppRowView: View {
         }
         .opacity(app.isMuted ? 0.6 : 1.0)
     }
+
+    private var percent: Int { Int((app.volume * 100).rounded()) }
 
     @ViewBuilder
     private var appIcon: some View {
