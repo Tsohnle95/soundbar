@@ -73,7 +73,7 @@ settable system volume (for example the Scarlett Solo USB selected directly):
 then the app has to intercept the keys itself, and the popover shows **Allow
 keyboard volume control** (the prompt also asks for **Accessibility**). With a
 settable output such as `Soundbar (<target>)`, macOS changes the volume itself,
-the panel says "Volume keys work natively," and no permission is requested.
+and the panel stays quiet: no permission prompt and no status line.
 
 This bundle is ad-hoc signed. Replacing it can invalidate an existing Input
 Monitoring or Accessibility grant: the switch in System Settings can still look

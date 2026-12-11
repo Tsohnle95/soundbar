@@ -5,9 +5,8 @@ import Foundation
 /// This deliberately has no user-facing "removed" or "seized" state: the wheel
 /// can disappear for a moment when the keyboard sleeps, a hub re-enumerates, or
 /// the KVM switches, and those transient events must not turn into a footer
-/// message that never clears. Only `.ready` contributes to the mixer's status
-/// text; the rest falls back to the media-key/permission status and is written
-/// to the diagnostic log.
+/// message that never clears. These states are diagnostic only and go to the
+/// log; the mixer footer is reserved for problems the user has to act on.
 enum WheelStatus: Equatable {
     /// No matching device has been seen yet.
     case idle

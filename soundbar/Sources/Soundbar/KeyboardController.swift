@@ -23,7 +23,9 @@ final class KeyboardController: ObservableObject {
     @Published private(set) var inputReady = false
     @Published private(set) var accessibilityReady = false
     @Published private(set) var usesSystemVolume = true
-    @Published private(set) var status = "Keyboard volume is not connected."
+    /// Only set when keyboard volume control is unavailable or needs the
+    /// user's attention. nil means "nothing to report"; the panel stays quiet.
+    @Published private(set) var status: String?
 
     /// Input Monitoring is only needed when the selected output has no system
     /// volume for macOS to change. With a settable output the volume keys work
@@ -102,9 +104,7 @@ final class KeyboardController: ObservableObject {
     }
 
     private func startInputSources() {
-        // Ask MediaKeys first even when Input Monitoring is missing; that call
-        // sets the actionable "Enable Input Monitoring…" status text.
-        let mediaReady = keys.start() && inputReady
+        let mediaReady = inputReady && keys.start()
         if #available(macOS 15, *) {
             // Both APIs see the same Corsair reports. Keep only CoreHID on
             // current systems so each wheel step is handled once.
@@ -117,32 +117,22 @@ final class KeyboardController: ObservableObject {
         setStatus(mediaReady: mediaReady)
     }
 
-    /// The footer reports only actionable state: whether volume keys work, and
-    /// when they do not, whether the dedicated wheel can stand in. Hot-plug
-    /// churn (device removed, seized, re-enumerated) is logged rather than
-    /// shown, so a transient HID event cannot leave a message behind.
+    /// Only actionable problems reach the footer. A working volume path —
+    /// either our event tap or macOS's own device volume — is silent; HID
+    /// hot-plug churn is logged, not shown.
     private func setStatus(mediaReady: Bool) {
         if mediaReady {
-            // Media keys cover the volume keys and, on this hardware, the
-            // wheel too (the K95 sends ordinary system volume keys).
-            status = "Volume keys active."
+            status = nil
             return
         }
         if inputReady {
-            status = wheelStatus == .ready
-                ? "Corsair wheel active; media keys are not ready."
-                : keys.status
+            // Permission is present but the media-key tap could not start.
+            status = keys.status
             return
         }
-        if usesSystemVolume {
-            // macOS changes the device volume itself; the event tap would only
-            // add our own HUD replay.
-            status = "Volume keys work natively."
-            return
-        }
-        status = wheelStatus == .ready
-            ? "Corsair wheel active. Volume keys need Input Monitoring."
-            : "Enable Input Monitoring for volume keys."
+        // A settable output already gives macOS something to change; our tap is
+        // only an enhancement, so there is nothing for the user to fix.
+        status = usesSystemVolume ? nil : "Enable Input Monitoring for volume keys."
     }
 
     private func applyWheelStatus(_ newStatus: WheelStatus) {
@@ -160,7 +150,6 @@ final class KeyboardController: ObservableObject {
         case .idle:
             DiagLog.log("wheel: no matching device")
         }
-        setStatus(mediaReady: inputReady && keys.isRunning)
     }
 
     private func handleKey(_ key: MediaKeys.Key, source: InputSource) {

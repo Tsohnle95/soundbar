@@ -39,8 +39,10 @@ struct MixerView: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Divider()
-            footer
+            if hasFooter {
+                Divider()
+                footer
+            }
         }
         .padding(12)
     }
@@ -104,17 +106,29 @@ struct MixerView: View {
         .font(.caption)
     }
 
+    /// The footer is only present when it has something actionable to say.
+    private var hasFooter: Bool {
+        audioSupportHint != nil || outputVolumeHint != nil
+            || keyboard.needsInputMonitoring || keyboard.status != nil
+    }
+
+    private var audioSupportHint: String? {
+        guard !engine.audioSupportInstalled else { return nil }
+        return "Total volume on this output needs the bundled audio support. See the README's install step."
+    }
+
+    private var outputVolumeHint: String? {
+        guard let current = engine.devices.first(where: { $0.isDefault }),
+              !current.hasSettableVolume,
+              let proxy = engine.devices.first(where: { $0.uid == ProxyOutput.deviceUID })
+        else { return nil }
+        return "\(current.name) has no system volume. Choose \(proxy.name) above for volume keys and the wheel."
+    }
+
     private var footer: some View {
         VStack(alignment: .leading, spacing: 4) {
-            if !engine.audioSupportInstalled {
-                Text("Total volume on this output needs the bundled audio support. See the README's install step.")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            } else if let current = engine.devices.first(where: { $0.isDefault }),
-                      !current.hasSettableVolume,
-                      let proxy = engine.devices.first(where: { $0.uid == ProxyOutput.deviceUID }) {
-                Text("\(current.name) has no system volume. Choose \(proxy.name) above for volume keys and the wheel.")
+            if let hint = audioSupportHint ?? outputVolumeHint {
+                Text(hint)
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -123,9 +137,12 @@ struct MixerView: View {
                 Button("Allow keyboard volume control") { keyboard.requestKeyboardPermission() }
                     .font(.caption)
             }
-            Text(keyboard.status)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
+            if let status = keyboard.status {
+                Text(status)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 }
