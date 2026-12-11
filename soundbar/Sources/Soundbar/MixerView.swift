@@ -119,7 +119,7 @@ struct MixerView: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            if !keyboard.inputReady {
+            if keyboard.needsInputMonitoring {
                 Button("Allow keyboard volume control") { keyboard.requestKeyboardPermission() }
                     .font(.caption)
             }

@@ -45,9 +45,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         self.holder = holder
         let mixer = MixerPopoverController(holder: holder)
         self.mixer = mixer
-        // Dev hook: opens the mixer on launch so a terminal build can be
-        // screenshotted (see README run modes) without clicking the menu bar.
-        if ProcessInfo.processInfo.environment["SOUNDBAR_SHOW_MIXER"] == "1" {
+        // Dev hook: opens the mixer on launch so a layout can be screenshotted
+        // without clicking the menu bar. Works for `swift run` (environment) and
+        // for the packaged app (`open ... --args --show-mixer`).
+        let showMixer = ProcessInfo.processInfo.environment["SOUNDBAR_SHOW_MIXER"] == "1"
+            || CommandLine.arguments.contains("--show-mixer")
+        if showMixer {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { mixer.present() }
         }
     }

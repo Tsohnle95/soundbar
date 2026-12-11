@@ -68,9 +68,19 @@ volume keys. An output with no settable volume (for example the Scarlett Solo US
 selected directly) has nothing for the keys to change; choose the
 `Soundbar (<target>)` output for volume control on that device.
 
-Media keys need **Input Monitoring**, and the permission prompt also asks for
-**Accessibility**. Click **Allow keyboard volume control** in the popover, or grant
-them in System Settings > Privacy & Security > Input Monitoring / Accessibility.
+Media keys only need **Input Monitoring** when the selected output has no
+settable system volume (for example the Scarlett Solo USB selected directly):
+then the app has to intercept the keys itself, and the popover shows **Allow
+keyboard volume control** (the prompt also asks for **Accessibility**). With a
+settable output such as `Soundbar (<target>)`, macOS changes the volume itself,
+the panel says "Volume keys work natively," and no permission is requested.
+
+This bundle is ad-hoc signed. Replacing it can invalidate an existing Input
+Monitoring or Accessibility grant: the switch in System Settings can still look
+enabled while the new build fails the code-requirement check. After installing a
+new build, toggle Soundbar off and back on in that pane (or run
+`tccutil reset ListenEvent com.soundbar.app` and grant it again if the popover
+asks).
 
 ## Diagnostic log
 
@@ -112,6 +122,7 @@ SOUNDBAR_ENGINE=mock swift run Soundbar
 SOUNDBAR_ENGINE=detector swift run Soundbar
 SOUNDBAR_ENGINE=tap swift run Soundbar   # tap mode is the default; prompts for System Audio permission
 SOUNDBAR_SHOW_MIXER=1 swift run Soundbar # open the panel on launch (layout screenshots)
+open -n Soundbar.app --args --show-mixer # same for the packaged app
 ```
 
 To build the local `.app` bundle, run `./scripts/build-app.sh`. The script

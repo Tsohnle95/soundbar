@@ -1,3 +1,4 @@
+import AppKit
 import ApplicationServices
 import Foundation
 import SoundbarCore
@@ -21,11 +22,16 @@ final class KeyboardController: ObservableObject {
 
     @Published private(set) var inputReady = false
     @Published private(set) var accessibilityReady = false
+    @Published private(set) var usesSystemVolume = true
     @Published private(set) var status = "Keyboard volume is not connected."
+
+    /// Input Monitoring is only needed when the selected output has no system
+    /// volume for macOS to change. With a settable output the volume keys work
+    /// on their own, so asking for the permission would be noise.
+    var needsInputMonitoring: Bool { !usesSystemVolume && !inputReady }
 
     private weak var engine: (any AudioEngine)?
     private var timer: Timer?
-    private var usesSystemVolume = true
     private var previousVolume: Float = 0.5
     private var lastPermissionCheck = Date.distantPast
     private var lastInput: (key: MediaKeys.Key, source: InputSource, time: TimeInterval)?
@@ -65,6 +71,13 @@ final class KeyboardController: ObservableObject {
         _ = AXIsProcessTrustedWithOptions(options)
         _ = CGRequestListenEventAccess()
         refresh(force: true)
+        // A grant that predates a rebuilt binary can look enabled in System
+        // Settings while this binary still fails the code-requirement check.
+        // Opening the pane lets the user toggle Soundbar off and back on, which
+        // re-attaches the grant to the current build.
+        if !inputReady, let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
+            NSWorkspace.shared.open(url)
+        }
     }
 
     // MARK: - Internals
@@ -115,13 +128,21 @@ final class KeyboardController: ObservableObject {
             status = "Volume keys active."
             return
         }
-        if wheelStatus == .ready {
-            status = inputReady
+        if inputReady {
+            status = wheelStatus == .ready
                 ? "Corsair wheel active; media keys are not ready."
-                : "Corsair wheel active. Volume keys need Input Monitoring."
+                : keys.status
             return
         }
-        status = inputReady ? keys.status : "Enable Input Monitoring for volume keys."
+        if usesSystemVolume {
+            // macOS changes the device volume itself; the event tap would only
+            // add our own HUD replay.
+            status = "Volume keys work natively."
+            return
+        }
+        status = wheelStatus == .ready
+            ? "Corsair wheel active. Volume keys need Input Monitoring."
+            : "Enable Input Monitoring for volume keys."
     }
 
     private func applyWheelStatus(_ newStatus: WheelStatus) {
