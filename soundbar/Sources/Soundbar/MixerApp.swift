@@ -43,7 +43,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         let holder = EngineHolder()
         self.holder = holder
-        mixer = MixerPopoverController(holder: holder)
+        let mixer = MixerPopoverController(holder: holder)
+        self.mixer = mixer
+        // Dev hook: opens the mixer on launch so a terminal build can be
+        // screenshotted (see README run modes) without clicking the menu bar.
+        if ProcessInfo.processInfo.environment["SOUNDBAR_SHOW_MIXER"] == "1" {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { mixer.present() }
+        }
     }
 }
 
@@ -54,11 +60,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 /// shorter content inside the oversized window, and the leftover space above and
 /// below the content stays transparent, so the desktop and whatever windows are
 /// behind (a browser toolbar, the Finder) show through the middle of the popover.
-/// `NSPopover` takes its height from the SwiftUI content's fitting size instead,
-/// and is re-fitted whenever the content changes, so the mixer is always exactly
-/// as tall as its rows and stays opaque.
+/// `NSPopover` takes its size from the SwiftUI content instead, and is re-fitted
+/// whenever the content changes, so the mixer is always exactly as tall as its
+/// rows and stays opaque.
 @MainActor
 final class MixerPopoverController: NSObject, NSPopoverDelegate {
+    private static let contentWidth: CGFloat = 340
+
     private let holder: EngineHolder
     private let statusItem: NSStatusItem
     private let popover = NSPopover()
@@ -72,15 +80,17 @@ final class MixerPopoverController: NSObject, NSPopoverDelegate {
         self.statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
 
         let root = MixerView(holder: holder, keyboard: holder.keyboard)
-            .frame(width: 340)
+            .frame(width: Self.contentWidth)
             // macOS 26 draws popovers with a glass backdrop; without an explicit
             // background a bright wallpaper shows through the controls.
             .background(Color(nsColor: .windowBackgroundColor))
         let controller = NSHostingController(rootView: AnyView(root))
-        // `.preferredContentSize` keeps the hosting view's ideal size measurable;
-        // with no sizing options `fittingSize` reports zero. The popover is
-        // still sized explicitly from `resizeToFit()`.
-        controller.sizingOptions = [.preferredContentSize]
+        // Sizing is driven by `fittedContentSize()`. Letting the hosting
+        // controller publish its own preferred size too can leave the popover
+        // with a content size that differs from what SwiftUI actually draws,
+        // which is exactly the transparent-band artifact this controller exists
+        // to avoid.
+        controller.sizingOptions = []
         self.hostingController = controller
 
         super.init()
@@ -125,6 +135,13 @@ final class MixerPopoverController: NSObject, NSPopoverDelegate {
         button.highlight(true)
     }
 
+    /// Opens the mixer as if the status item had been clicked. Used by the
+    /// `SOUNDBAR_SHOW_MIXER` launch hook for layout screenshots.
+    func present() {
+        guard !popover.isShown else { return }
+        showPopover()
+    }
+
     private func closePopover() {
         popover.performClose(nil)
         statusItem.button?.highlight(false)
@@ -149,16 +166,26 @@ final class MixerPopoverController: NSObject, NSPopoverDelegate {
     }
 
     private func resizeToFit() {
-        let view = hostingController.view
-        view.layoutSubtreeIfNeeded()
-        var fit = view.fittingSize
-        if fit.width < 1 || fit.height < 1 {
-            fit = hostingController.preferredContentSize
-        }
-        guard fit.width > 1, fit.height > 1 else { return }
+        guard let fit = fittedContentSize() else { return }
         let current = popover.contentSize
         if abs(fit.width - current.width) > 0.5 || abs(fit.height - current.height) > 0.5 {
             popover.contentSize = fit
         }
+    }
+
+    /// The exact size SwiftUI needs for the mixer at its fixed width.
+    ///
+    /// `NSHostingView.fittingSize` can lag behind the layout that was just
+    /// published; the popover then keeps a taller frame than its content and
+    /// SwiftUI centres the mixer in the leftover space, showing whatever is
+    /// behind it above and below. `sizeThatFits(in:)` asks the SwiftUI layout
+    /// for the height at the final width instead, so the frame matches the
+    /// content on the first presentation and after every shrink.
+    private func fittedContentSize() -> NSSize? {
+        let measured = hostingController.sizeThatFits(
+            in: NSSize(width: Self.contentWidth, height: .greatestFiniteMagnitude)
+        )
+        guard measured.height > 1 else { return nil }
+        return NSSize(width: Self.contentWidth, height: ceil(measured.height))
     }
 }

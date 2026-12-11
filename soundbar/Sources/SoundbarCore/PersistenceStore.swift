@@ -16,13 +16,15 @@ public final class PersistenceStore: @unchecked Sendable {
         guard let id = bundleID else { return nil }
         let dict = defaults.dictionary(forKey: volumeKey) as? [String: Double]
         guard let v = dict?[id] else { return nil }
-        return Float(v)
+        // Older builds exposed a 200% ceiling. Clamp on read so a stale saved
+        // boost can never reach the UI or the mixer again.
+        return min(GainMath.maxGain, max(0, Float(v)))
     }
 
     public func saveVolume(_ volume: Float, for bundleID: String?) {
         guard let id = bundleID else { return }
         var dict = defaults.dictionary(forKey: volumeKey) as? [String: Double] ?? [:]
-        dict[id] = Double(volume)
+        dict[id] = Double(min(GainMath.maxGain, max(0, volume)))
         defaults.set(dict, forKey: volumeKey)
     }
 

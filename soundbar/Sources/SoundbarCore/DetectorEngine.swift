@@ -55,7 +55,7 @@ public final class DetectorEngine: AudioEngine {
     }
 
     public func setVolume(_ volume: Float, for key: String) {
-        let v = min(2.0, max(0.0, volume))
+        let v = min(GainMath.maxGain, max(0.0, volume))
         volumes[key] = v
         if let i = apps.firstIndex(where: { $0.key == key }) {
             apps[i].volume = v

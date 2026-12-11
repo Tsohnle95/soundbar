@@ -33,7 +33,14 @@ final class GainMathTests: XCTestCase {
     func testPercentRoundTrip() {
         XCTAssertEqual(GainMath.linearToPercent(1.0), 100)
         XCTAssertEqual(GainMath.percentToLinear(50), 0.5)
-        XCTAssertEqual(GainMath.percentToLinear(200), 2.0)
-        XCTAssertEqual(GainMath.percentToLinear(300), 2.0)
+        XCTAssertEqual(GainMath.percentToLinear(100), 1.0)
+    }
+
+    func testPercentNeverExceedsUnity() {
+        XCTAssertEqual(GainMath.maxGain, 1.0)
+        XCTAssertEqual(GainMath.percentToLinear(150), 1.0)
+        XCTAssertEqual(GainMath.percentToLinear(200), 1.0)
+        XCTAssertEqual(GainMath.percentToLinear(300), 1.0)
+        XCTAssertEqual(GainMath.percentToLinear(-20), 0.0)
     }
 }

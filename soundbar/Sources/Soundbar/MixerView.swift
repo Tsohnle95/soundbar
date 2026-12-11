@@ -90,14 +90,6 @@ struct MixerView: View {
 
     private var footer: some View {
         VStack(alignment: .leading, spacing: 4) {
-            HStack {
-                Button("Refresh") { engine.refresh() }
-                    .font(.caption)
-                Spacer()
-                Text("per-app volume")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
             if !engine.audioSupportInstalled {
                 Text("Total volume on this output needs the bundled audio support. See the README's install step.")
                     .font(.caption2)

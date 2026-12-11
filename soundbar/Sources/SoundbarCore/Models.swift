@@ -14,7 +14,7 @@ public struct AppAudioInfo: Identifiable, Hashable, Sendable {
     public var appName: String
     /// Every process currently producing output for this app.
     public var pids: [pid_t]
-    public var volume: Float // 0.0 ... 2.0 (1.0 = 100%)
+    public var volume: Float // 0.0 ... 1.0 (1.0 = 100%, the output's ceiling)
     public var isMuted: Bool
 
     public init(

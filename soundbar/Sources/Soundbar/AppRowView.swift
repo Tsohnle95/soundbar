@@ -17,16 +17,13 @@ struct AppRowView: View {
                 Slider(value: Binding(
                     get: { app.isMuted ? 0 : app.volume },
                     set: { engine.setVolume($0, for: app.key) }
-                ), in: 0...2)
+                ), in: 0...1)
                 .disabled(app.isMuted)
             }
-            // Only tint the percentage when it actually shows a boost. Stored
-            // volumes drift a hair above unity (e.g. 1.0026), which used to tint
-            // a plain "100%" orange.
+            // 100% is the output's ceiling; the row can never show a boost.
             Text("\(percent)%")
                 .font(.caption.monospacedDigit())
                 .frame(width: 44, alignment: .trailing)
-                .foregroundStyle(percent > 100 ? .orange : .primary)
             Button {
                 engine.setMuted(!app.isMuted, for: app.key)
             } label: {

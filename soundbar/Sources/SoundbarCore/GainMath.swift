@@ -3,6 +3,11 @@ import Foundation
 /// Pure DSP helpers. Kept free of CoreAudio so they are unit-testable.
 /// All realtime code paths must use these (no allocation, no locks).
 public enum GainMath {
+    /// Highest per-app gain the UI may offer. 1.0 is 100% of what the output
+    /// device can play; the mixer already hard-clamps samples to [-1, 1], so a
+    /// gain above unity cannot get louder, it only clips.
+    public static let maxGain: Float = 1.0
+
     /// Apply linear gain with mute. Clamps to [-1, 1] to avoid clipping overflow.
     @inline(__always)
     public static func applyGain(_ sample: Float, gain: Float, muted: Bool) -> Float {
@@ -43,6 +48,6 @@ public enum GainMath {
     }
 
     public static func percentToLinear(_ percent: Int) -> Float {
-        min(2.0, max(0.0, Float(percent) / 100.0))
+        min(maxGain, max(0.0, Float(percent) / 100.0))
     }
 }

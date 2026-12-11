@@ -23,7 +23,7 @@ public final class MockEngine: AudioEngine {
 
     public func setVolume(_ volume: Float, for key: String) {
         guard let i = apps.firstIndex(where: { $0.key == key }) else { return }
-        apps[i].volume = min(2.0, max(0.0, volume))
+        apps[i].volume = min(GainMath.maxGain, max(0.0, volume))
         onChange?()
     }
     public func setMuted(_ muted: Bool, for key: String) {

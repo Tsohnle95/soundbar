@@ -122,7 +122,7 @@ public final class TapEngine: AudioEngine {
     // MARK: - Controls
 
     public func setVolume(_ volume: Float, for key: String) {
-        let v = min(2.0, max(0.0, volume))
+        let v = min(GainMath.maxGain, max(0.0, volume))
         DiagLog.log("setVolume key=\(key) -> \(String(format: "%.3f", v)) hasTap=\(appTaps[key] != nil)")
         if appTaps[key] == nil, let app = apps.first(where: { $0.key == key }) {
             ensureAppTap(for: app)

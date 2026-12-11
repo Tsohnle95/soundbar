@@ -13,7 +13,7 @@ for the current output plus **per-app sliders** and mute.
 
 Rebuild the app after code changes: `./scripts/build-app.sh`, then `cp -R Soundbar.app /Applications/`.
 
-- Menu-bar popover: total volume, per-app sliders 0-200%, mute
+- Menu-bar popover: total volume, per-app sliders 0-100% (unity is the ceiling), mute
 - Live detection via `kAudioHardwarePropertyProcessObjectList` + `IsRunningOutput`
 - One row per app: every output process of the same app (browser/Electron helpers included) is grouped by app identity (bundle ID, or a per-process fallback)
 - Real gain via `AudioHardwareCreateProcessTap` (`CATapMutedWhenTapped`, `stereoMixdownOfProcesses`) + one shared private aggregate + realtime `IOProc`
@@ -111,6 +111,7 @@ swift test
 SOUNDBAR_ENGINE=mock swift run Soundbar
 SOUNDBAR_ENGINE=detector swift run Soundbar
 SOUNDBAR_ENGINE=tap swift run Soundbar   # tap mode is the default; prompts for System Audio permission
+SOUNDBAR_SHOW_MIXER=1 swift run Soundbar # open the panel on launch (layout screenshots)
 ```
 
 To build the local `.app` bundle, run `./scripts/build-app.sh`. The script
@@ -140,5 +141,5 @@ The app does not use private TCC SPI.
 - [x] Merge Sound Scroller into Soundbar (single app, total volume + per-app)
 - [ ] Default-output change listener (instant rebuild vs 1s poll)
 - [ ] RMS meters from IOProc, headphone hot-swap hardening
-- [ ] Launch at Login (`SMAppService`), hide-list settings, boost warning
+- [ ] Launch at Login (`SMAppService`), hide-list settings
 - [ ] Developer ID signing + notarization + Sparkle updates
