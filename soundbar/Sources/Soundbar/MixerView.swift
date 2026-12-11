@@ -3,6 +3,17 @@ import SoundbarCore
 import AppKit
 import CoreAudio
 
+/// Column widths shared by the total-volume row and the per-app rows. Using the
+/// same leading icon, percent, and mute columns makes every slider start and
+/// end at the same x, so the total slider no longer looks longer than the
+/// per-app ones.
+enum MixerLayout {
+    static let leadingIcon: CGFloat = 24
+    static let percent: CGFloat = 44
+    static let mute: CGFloat = 16
+    static let gap: CGFloat = 8
+}
+
 struct MixerView: View {
     @ObservedObject var holder: EngineHolder
     @ObservedObject var keyboard: KeyboardController
@@ -46,20 +57,25 @@ struct MixerView: View {
             }
             outputPicker
             // Total volume (system output). Also driven by the volume keys.
-            HStack {
+            HStack(spacing: MixerLayout.gap) {
                 Button {
                     engine.setMasterVolume(engine.masterVolume > 0 ? 0 : 1.0)
                 } label: {
                     Image(systemName: engine.masterVolume == 0 ? "speaker.slash.fill" : "speaker.fill")
                 }
                 .buttonStyle(.plain)
+                .frame(width: MixerLayout.leadingIcon)
                 Slider(value: Binding(
                     get: { engine.masterVolume },
                     set: { engine.setMasterVolume($0) }
                 ), in: 0...1)
                 Text("\(Int((engine.masterVolume * 100).rounded()))%")
                     .font(.caption.monospacedDigit())
-                    .frame(width: 40, alignment: .trailing)
+                    .frame(width: MixerLayout.percent, alignment: .trailing)
+                // Reserve the app rows' mute column so the total slider ends
+                // at the same x as the per-app sliders.
+                Color.clear
+                    .frame(width: MixerLayout.mute, height: MixerLayout.mute)
             }
             Text("Use the volume keys or your keyboard's volume wheel.")
                 .font(.caption2)

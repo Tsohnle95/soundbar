@@ -8,6 +8,8 @@ final class MediaKeys {
     var onKey: ((Key) -> Void)?
     private(set) var status = "Media keys are not ready."
     var enabled = false
+    /// True once the event tap or the passive fallback monitor is installed.
+    var isRunning: Bool { tap != nil || globalMonitor != nil }
     var redirectsNativeVolumeEvents = false {
         didSet { updateStatus() }
     }

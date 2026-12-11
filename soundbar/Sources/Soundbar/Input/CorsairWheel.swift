@@ -1,6 +1,5 @@
 import Foundation
 import IOKit.hid
-import ApplicationServices
 
 /// Reads Consumer Control usages directly from the attached Corsair K95.
 /// This continues to work when WindowServer does not deliver media-key events
@@ -8,7 +7,7 @@ import ApplicationServices
 final class CorsairWheel {
     private let runLoopMode = CFStringCreateWithCString(nil, "kCFRunLoopCommonModes", CFStringBuiltInEncodings.UTF8.rawValue)!
     var onKey: ((MediaKeys.Key) -> Void)?
-    var onStatus: ((String) -> Void)?
+    var onStatus: ((WheelStatus) -> Void)?
     private var manager: IOHIDManager?
     private var devices: [IOHIDDevice] = []
 
@@ -23,21 +22,22 @@ final class CorsairWheel {
         IOHIDManagerScheduleWithRunLoop(hid, CFRunLoopGetMain(), runLoopMode)
         let result = IOHIDManagerOpen(hid, IOOptionBits(kIOHIDOptionsTypeNone))
         guard result == kIOReturnSuccess else {
-            onStatus?("Corsair HID open failed: \(result)")
+            onStatus?(.unavailable("Corsair HID open failed: \(result)"))
             IOHIDManagerUnscheduleFromRunLoop(hid, CFRunLoopGetMain(), runLoopMode)
             return false
         }
         manager = hid
         devices = Array((IOHIDManagerCopyDevices(hid) as? Set<IOHIDDevice>) ?? [])
-        let details = devices.map { device -> String in
-            let page = IOHIDDeviceGetProperty(device, kIOHIDPrimaryUsagePageKey as CFString) as? Int ?? -1
-            let usage = IOHIDDeviceGetProperty(device, kIOHIDPrimaryUsageKey as CFString) as? Int ?? -1
-            let open = IOHIDDeviceOpen(device, IOOptionBits(kIOHIDOptionsTypeNone))
+        for device in devices {
+            _ = IOHIDDeviceOpen(device, IOOptionBits(kIOHIDOptionsTypeNone))
             IOHIDDeviceRegisterInputValueCallback(device, corsairValueCallback, Unmanaged.passUnretained(self).toOpaque())
             IOHIDDeviceScheduleWithRunLoop(device, CFRunLoopGetMain(), runLoopMode)
-            return "\(page)/\(usage):\(open)"
-        }.sorted().joined(separator: ", ")
-        onStatus?("HID [\(details)]; input \(CGPreflightListenEventAccess())")
+        }
+        if devices.isEmpty {
+            onStatus?(.idle)
+        } else {
+            onStatus?(.ready)
+        }
         return true
     }
 
@@ -58,7 +58,6 @@ final class CorsairWheel {
         let page = IOHIDElementGetUsagePage(element)
         let usage = IOHIDElementGetUsage(element)
         let raw = IOHIDValueGetIntegerValue(value)
-        onStatus?("HID page \(page), usage \(usage), value \(raw)")
         guard raw != 0, page == 0x0c else { return }
         switch usage {
         case 0xe9: onKey?(.up)

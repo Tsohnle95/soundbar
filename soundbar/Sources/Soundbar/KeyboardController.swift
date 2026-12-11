@@ -32,6 +32,7 @@ final class KeyboardController: ObservableObject {
     private var lastNativeSystemKey: (key: MediaKeys.Key, time: TimeInterval)?
     private var pendingNativeHIDKeys: [MediaKeys.Key] = []
     private var nativeHIDFlush: Task<Void, Never>?
+    private var wheelStatus: WheelStatus = .idle
 
     private let nativeHIDCoalescingDelay = Duration.milliseconds(120)
     private let nativeKeyHIDMatchWindow: TimeInterval = 0.2
@@ -46,10 +47,12 @@ final class KeyboardController: ObservableObject {
         keys.onKey = { key in handleKey(key, .mediaKey) }
         corsairWheel.onKey = { key in handleKey(key, .hidWheel) }
         coreHIDWheel.onKey = { key in handleKey(key, .hidWheel) }
-        corsairWheel.onStatus = { [weak self] text in
-            Task { @MainActor [weak self] in self?.applyHIDStatus(text) }
+        corsairWheel.onStatus = { [weak self] status in
+            Task { @MainActor [weak self] in self?.applyWheelStatus(status) }
         }
-        coreHIDWheel.onStatus = { [weak self] text in self?.applyHIDStatus(text) }
+        coreHIDWheel.onStatus = { [weak self] status in
+            Task { @MainActor [weak self] in self?.applyWheelStatus(status) }
+        }
 
         refresh(force: true)
         timer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
@@ -86,31 +89,57 @@ final class KeyboardController: ObservableObject {
     }
 
     private func startInputSources() {
-        let mediaReady = inputReady && keys.start()
-        let hidReady: Bool
+        // Ask MediaKeys first even when Input Monitoring is missing; that call
+        // sets the actionable "Enable Input Monitoring…" status text.
+        let mediaReady = keys.start() && inputReady
         if #available(macOS 15, *) {
             // Both APIs see the same Corsair reports. Keep only CoreHID on
             // current systems so each wheel step is handled once.
             corsairWheel.stop()
-            hidReady = coreHIDWheel.start()
+            _ = coreHIDWheel.start()
         } else {
             coreHIDWheel.stop()
-            hidReady = corsairWheel.start()
+            _ = corsairWheel.start()
         }
+        setStatus(mediaReady: mediaReady)
+    }
+
+    /// The footer reports only actionable state: whether volume keys work, and
+    /// when they do not, whether the dedicated wheel can stand in. Hot-plug
+    /// churn (device removed, seized, re-enumerated) is logged rather than
+    /// shown, so a transient HID event cannot leave a message behind.
+    private func setStatus(mediaReady: Bool) {
         if mediaReady {
             // Media keys cover the volume keys and, on this hardware, the
             // wheel too (the K95 sends ordinary system volume keys).
             status = "Volume keys active."
-        } else if !hidReady {
-            status = keys.status
+            return
         }
+        if wheelStatus == .ready {
+            status = inputReady
+                ? "Corsair wheel active; media keys are not ready."
+                : "Corsair wheel active. Volume keys need Input Monitoring."
+            return
+        }
+        status = inputReady ? keys.status : "Enable Input Monitoring for volume keys."
     }
 
-    /// HID status is only surfaced when media keys are unavailable, so a
-    /// dedicated-control lookup cannot contradict a working volume path.
-    private func applyHIDStatus(_ text: String) {
-        guard !inputReady else { return }
-        status = text
+    private func applyWheelStatus(_ newStatus: WheelStatus) {
+        guard newStatus != wheelStatus else { return }
+        wheelStatus = newStatus
+        switch newStatus {
+        case .ready:
+            DiagLog.log("wheel: ready")
+        case .noControls:
+            DiagLog.log("wheel: no volume controls on the matched device")
+        case .unavailable(let message):
+            DiagLog.log("wheel: unavailable: \(message)")
+        case .disconnected:
+            DiagLog.log("wheel: disconnected")
+        case .idle:
+            DiagLog.log("wheel: no matching device")
+        }
+        setStatus(mediaReady: inputReady && keys.isRunning)
     }
 
     private func handleKey(_ key: MediaKeys.Key, source: InputSource) {

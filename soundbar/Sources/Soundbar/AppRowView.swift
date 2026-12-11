@@ -7,9 +7,9 @@ struct AppRowView: View {
     var engine: any AudioEngine
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: MixerLayout.gap) {
             appIcon
-                .frame(width: 24, height: 24)
+                .frame(width: MixerLayout.leadingIcon, height: MixerLayout.leadingIcon)
             VStack(alignment: .leading, spacing: 2) {
                 Text(app.appName)
                     .font(.callout)
@@ -23,13 +23,14 @@ struct AppRowView: View {
             // 100% is the output's ceiling; the row can never show a boost.
             Text("\(percent)%")
                 .font(.caption.monospacedDigit())
-                .frame(width: 44, alignment: .trailing)
+                .frame(width: MixerLayout.percent, alignment: .trailing)
             Button {
                 engine.setMuted(!app.isMuted, for: app.key)
             } label: {
                 Image(systemName: app.isMuted ? "speaker.slash.fill" : "speaker.fill")
             }
             .buttonStyle(.plain)
+            .frame(width: MixerLayout.mute)
         }
         .opacity(app.isMuted ? 0.6 : 1.0)
     }

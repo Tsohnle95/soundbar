@@ -5,7 +5,7 @@ import CoreHID
 final class CoreHIDWheel {
     private static let volumeUsages: Set<UInt16> = [0xe2, 0xe9, 0xea]
     var onKey: ((MediaKeys.Key) -> Void)?
-    var onStatus: ((String) -> Void)?
+    var onStatus: ((WheelStatus) -> Void)?
     private var managerTask: Task<Void, Never>?
     private var deviceTasks: [Task<Void, Never>] = []
 
@@ -22,7 +22,7 @@ final class CoreHIDWheel {
                     switch notification {
                     case .deviceMatched(let reference):
                         guard let client = HIDDeviceClient(deviceReference: reference) else {
-                            onStatus?("CoreHID could not open Corsair device")
+                            onStatus?(.unavailable("CoreHID could not open the Corsair device"))
                             continue
                         }
                         let task = Task { [weak self] in
@@ -31,12 +31,12 @@ final class CoreHIDWheel {
                         }
                         deviceTasks.append(task)
                     case .deviceRemoved:
-                        onStatus?("Corsair device removed")
+                        onStatus?(.disconnected)
                     @unknown default: break
                     }
                 }
             } catch {
-                onStatus?("CoreHID manager: \(error.localizedDescription)")
+                onStatus?(.unavailable("CoreHID manager: \(error.localizedDescription)"))
             }
         }
         return true
@@ -58,10 +58,10 @@ final class CoreHIDWheel {
             return Self.volumeUsages.contains(usage)
         }
         guard !elements.isEmpty else {
-            onStatus?("Corsair volume controls were not found")
+            onStatus?(.noControls)
             return
         }
-        onStatus?("CoreHID watching \(elements.count) volume controls")
+        onStatus?(.ready)
         do {
             for try await notification in await client.monitorNotifications(
                 reportIDsToMonitor: [HIDReportID.allReports], elementsToMonitor: elements
@@ -83,14 +83,14 @@ final class CoreHIDWheel {
                     }
                 case .inputReport:
                     break
-                case .deviceSeized: onStatus?("CoreHID device seized")
-                case .deviceUnseized: onStatus?("CoreHID device unseized")
-                case .deviceRemoved: onStatus?("CoreHID device removed")
+                case .deviceSeized, .deviceUnseized:
+                    break // Ownership changes are not a user-facing problem.
+                case .deviceRemoved: onStatus?(.disconnected)
                 @unknown default: break
                 }
             }
         } catch {
-            onStatus?("CoreHID input: \(error.localizedDescription)")
+            onStatus?(.unavailable("CoreHID input: \(error.localizedDescription)"))
         }
     }
 }
