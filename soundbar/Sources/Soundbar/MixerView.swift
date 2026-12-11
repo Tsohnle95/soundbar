@@ -108,8 +108,7 @@ struct MixerView: View {
 
     /// The footer is only present when it has something actionable to say.
     private var hasFooter: Bool {
-        audioSupportHint != nil || outputVolumeHint != nil
-            || keyboard.needsInputMonitoring || keyboard.status != nil
+        audioSupportHint != nil || outputVolumeHint != nil || keyboard.needsInputMonitoring
     }
 
     private var audioSupportHint: String? {
@@ -136,12 +135,6 @@ struct MixerView: View {
             if keyboard.needsInputMonitoring {
                 Button("Allow keyboard volume control") { keyboard.requestKeyboardPermission() }
                     .font(.caption)
-            }
-            if let status = keyboard.status {
-                Text(status)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }

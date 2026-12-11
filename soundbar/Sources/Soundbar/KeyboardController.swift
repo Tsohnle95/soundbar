@@ -23,9 +23,6 @@ final class KeyboardController: ObservableObject {
     @Published private(set) var inputReady = false
     @Published private(set) var accessibilityReady = false
     @Published private(set) var usesSystemVolume = true
-    /// Only set when keyboard volume control is unavailable or needs the
-    /// user's attention. nil means "nothing to report"; the panel stays quiet.
-    @Published private(set) var status: String?
 
     /// Input Monitoring is only needed when the selected output has no system
     /// volume for macOS to change. With a settable output the volume keys work
@@ -104,7 +101,7 @@ final class KeyboardController: ObservableObject {
     }
 
     private func startInputSources() {
-        let mediaReady = inputReady && keys.start()
+        if inputReady { _ = keys.start() }
         if #available(macOS 15, *) {
             // Both APIs see the same Corsair reports. Keep only CoreHID on
             // current systems so each wheel step is handled once.
@@ -114,25 +111,6 @@ final class KeyboardController: ObservableObject {
             coreHIDWheel.stop()
             _ = corsairWheel.start()
         }
-        setStatus(mediaReady: mediaReady)
-    }
-
-    /// Only actionable problems reach the footer. A working volume path —
-    /// either our event tap or macOS's own device volume — is silent; HID
-    /// hot-plug churn is logged, not shown.
-    private func setStatus(mediaReady: Bool) {
-        if mediaReady {
-            status = nil
-            return
-        }
-        if inputReady {
-            // Permission is present but the media-key tap could not start.
-            status = keys.status
-            return
-        }
-        // A settable output already gives macOS something to change; our tap is
-        // only an enhancement, so there is nothing for the user to fix.
-        status = usesSystemVolume ? nil : "Enable Input Monitoring for volume keys."
     }
 
     private func applyWheelStatus(_ newStatus: WheelStatus) {

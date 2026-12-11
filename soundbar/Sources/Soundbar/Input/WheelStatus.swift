@@ -6,7 +6,7 @@ import Foundation
 /// can disappear for a moment when the keyboard sleeps, a hub re-enumerates, or
 /// the KVM switches, and those transient events must not turn into a footer
 /// message that never clears. These states are diagnostic only and go to the
-/// log; the mixer footer is reserved for problems the user has to act on.
+/// log; nothing from the wheel path is rendered in the mixer.
 enum WheelStatus: Equatable {
     /// No matching device has been seen yet.
     case idle
